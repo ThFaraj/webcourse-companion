@@ -1,0 +1,52 @@
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8fafc;
+    color: #334155;
+    margin: 0;
+    padding: 14px;
+  }
+
+  /* TODO 1: Style #course-banner with background #005a32, white text, border-radius 10px, padding 14px 18px */
+  #course-banner {
+    margin-bottom: 14px;
+  }
+
+  /* TODO 2: Group h1 and h2 to use Georgia, "Times New Roman", serif and margin: 0 0 6px */
+
+  /* TODO 3: Style nav ul > li (inline, margin-right: 14px) and nav a (no underline, color #a7f3d0) */
+  nav ul {
+    padding: 0;
+    margin: 6px 0 0;
+    list-style: none;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  /* TODO 4: Direct child .card > .kicker -> uppercase, font-size 0.78rem, bold (700), hsl(153, 100%, 24%) */
+
+  /* TODO 5: Adjacent sibling .card h2 + p -> font-weight: 600; color: #0f172a; */
+</style>
+
+<header id="course-banner">
+  <h1>Web Applications Development</h1>
+  <nav>
+    <ul>
+      <li><a href="#syllabus">Syllabus</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#validator">W3C Validator</a></li>
+    </ul>
+  </nav>
+</header>
+
+<article class="card">
+  <span class="kicker">Lecture 1 · CSS3 Foundations</span>
+  <h2>Separation of Structure &amp; Presentation</h2>
+  <p>This first paragraph sits immediately after h2, so h2 + p targets it!</p>
+  <p>This second paragraph inherits body font-family but is NOT matched by h2 + p.</p>
+</article>

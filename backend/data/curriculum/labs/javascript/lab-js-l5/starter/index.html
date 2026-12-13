@@ -1,0 +1,73 @@
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; background: #f8fafc; color: #0f172a; transition: 0.2s; }
+  body.dark-mode { background: #0f172a; color: #f1f5f9; }
+  .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 10px; background: rgba(255,255,255,0.65); }
+  body.dark-mode .box { background: #1e293b; border-color: #334155; }
+  button { cursor: pointer; padding: 5px 10px; border-radius: 6px; border: 1px solid #2b2eb3; background: #2b2eb3; color: #fff; font-size: 12px; }
+  input { padding: 5px 8px; border-radius: 6px; border: 1px solid #94a3b8; }
+  ul { padding-left: 18px; margin: 8px 0 0; }
+  li { margin: 4px 0; display: flex; justify-content: space-between; align-items: center; max-width: 280px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { border: 1px solid #94a3b8; padding: 5px 8px; text-align: left; }
+</style>
+
+<div class="box">
+  <button id="themeBtn" type="button">Toggle Dark Mode</button>
+  <button id="colorPBtn" type="button">Highlight 3 Paragraphs</button>
+  <p class="note-p" style="margin:6px 0 2px;">1. querySelectorAll returns a static NodeList.</p>
+  <p class="note-p" style="margin:2px 0;">2. textContent prevents XSS injection.</p>
+  <p class="note-p" style="margin:2px 0;">3. classList.toggle flips visual states cleanly.</p>
+</div>
+
+<div class="box">
+  <strong>Grocery / Study List:</strong><br />
+  <input id="groceryInput" placeholder="Add item..." />
+  <button id="addItemBtn" type="button">Add Item</button>
+  <ul id="groceryList"></ul>
+</div>
+
+<div class="box">
+  <div id="heroBadge" data-topic="HTML5" style="padding:10px;border-radius:6px;background:#dbeafe;color:#1e3a8a;font-weight:bold;margin-bottom:6px;">
+    Selected Slide Deck: HTML5 Structure
+  </div>
+  <button class="thumb-btn" data-label="HTML5 Structure" data-bg="#dbeafe" type="button">Deck 1</button>
+  <button class="thumb-btn" data-label="DOM Querying" data-bg="#dcfce7" type="button">Deck 5</button>
+  <button class="thumb-btn" data-label="Event Delegation" data-bg="#fef3c7" type="button">Deck 6</button>
+</div>
+
+<div class="box">
+  <button id="tableBtn" type="button">Render Student GPA Table</button>
+  <div id="tableMount"></div>
+</div>
+
+<script>
+  // TODO 1: Toggle .dark-mode on document.body & highlight all .note-p elements
+  document.querySelector("#themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+  });
+
+  document.querySelector("#colorPBtn").addEventListener("click", () => {
+    // TODO: Select all .note-p with querySelectorAll and set style.color = "#2563eb"
+  });
+
+  // TODO 2: Add item + Delete button to #groceryList using createElement & textContent
+  document.querySelector("#addItemBtn").addEventListener("click", () => {
+    const input = document.querySelector("#groceryInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const li = document.createElement("li");
+    li.textContent = text;
+    // TODO: create a Delete button that calls li.remove() on click, and append it!
+    document.querySelector("#groceryList").appendChild(li);
+    input.value = "";
+  });
+
+  // TODO 3: Update #heroBadge text, background, and data-topic attribute when clicking .thumb-btn
+
+  // TODO 4: Dynamically build a <table> of students inside #tableMount on #tableBtn click
+  const students = [
+    { name: "Alice", id: "S001", gpa: 3.85 },
+    { name: "Badr",  id: "S002", gpa: 4.75 },
+    { name: "Carol", id: "S003", gpa: 4.92 }
+  ];
+</script>

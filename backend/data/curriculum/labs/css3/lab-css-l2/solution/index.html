@@ -1,0 +1,116 @@
+<style>
+  :root {
+    --brand-green: #005a32;
+    --surface-alt: #ecfdf5;
+    --radius: 0.6rem;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    margin: 0;
+    padding: 0.85rem;
+    color: #1e293b;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--brand-green);
+    color: white;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.85rem;
+  }
+
+  .schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.9rem;
+  }
+  .schedule th, .schedule td {
+    padding: 0.5rem 0.65rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+
+  .schedule tbody tr:nth-child(2n) {
+    background-color: var(--surface-alt);
+  }
+
+  a[href^="https"] {
+    color: #0369a1;
+    font-weight: 600;
+  }
+
+  a[href$=".pdf"] {
+    color: #b91c1c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  a[href$=".pdf"]::after {
+    content: " [PDF]";
+    font-size: 0.75rem;
+  }
+
+  .required {
+    font-weight: 600;
+    margin-right: 0.35rem;
+  }
+  .required::after {
+    content: " *";
+    color: #dc2626;
+  }
+
+  input[type="email"] {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.4rem;
+  }
+  input[type="email"]:focus {
+    border-color: var(--brand-green);
+    outline: 2px solid #86efac;
+  }
+
+  .btn-submit {
+    background: var(--brand-green);
+    color: white;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+  }
+  .btn-submit:hover { opacity: 0.9; }
+
+  @media (max-width: 520px) {
+    .toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="toolbar">
+  <strong>Course Handouts</strong>
+  <span>Resize preview &le; 520px to test @media</span>
+</div>
+
+<table class="schedule">
+  <thead>
+    <tr><th>Topic</th><th>Resource Link</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lecture 1</td><td><a href="slides/css-foundations.pdf">Foundations Deck</a></td></tr>
+    <tr><td>Lecture 2</td><td><a href="https://jigsaw.w3.org/css-validator/">W3C Validator</a></td></tr>
+    <tr><td>Lecture 3</td><td><a href="slides/box-model.pdf">Box Model Deck</a></td></tr>
+    <tr><td>Lecture 4</td><td><a href="slides/flexbox-grid.pdf">Flex &amp; Grid Deck</a></td></tr>
+  </tbody>
+</table>
+
+<form onsubmit="return false;">
+  <label class="required" for="stu-mail">University Email</label>
+  <input id="stu-mail" type="email" placeholder="student@example.edu" />
+  <button class="btn-submit" type="submit">Subscribe</button>
+</form>

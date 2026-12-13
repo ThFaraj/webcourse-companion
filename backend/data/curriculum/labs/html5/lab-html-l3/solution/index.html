@@ -1,0 +1,110 @@
+<!-- HTML Lab 3 Solution: Project Proposal Form (8+ Accessible Controls) -->
+<style>
+  body { font-family: system-ui, sans-serif; padding: 12px; color: #1e293b; }
+  form { display: grid; gap: 10px; max-width: 460px; }
+  .field { display: grid; gap: 4px; }
+  label { font-weight: 600; font-size: 0.88rem; }
+  input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+    padding: 7px 9px; border: 2px solid #cbd5e1; border-radius: 6px; font: inherit;
+  }
+  input:not([type="radio"]):not([type="checkbox"]):valid, textarea:valid { border-color: #00695c; }
+  input:not([type="radio"]):not([type="checkbox"]):invalid { border-color: #b00020; }
+  fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+  legend { font-weight: 700; color: #004475; padding: 0 4px; }
+  .help { margin: 0; font-size: 0.78rem; color: #475569; }
+  button { padding: 9px 14px; background: #004475; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  #status { font-weight: 600; color: #00695c; margin: 4px 0 0; }
+</style>
+
+<form id="proposalForm" action="/api/proposals" method="post" accept-charset="utf-8">
+  <div class="field">
+    <label for="leaderName">1. Team Leader Name</label>
+    <input id="leaderName" name="leaderName" type="text" placeholder="Anas Al-Harbi" required />
+  </div>
+
+  <div class="field">
+    <label for="uniEmail">2. University Email</label>
+    <input id="uniEmail" name="email" type="email" placeholder="anas@example.edu" required />
+  </div>
+
+  <div class="field">
+    <label for="studentId">3. 9-Digit Student ID</label>
+    <input
+      id="studentId"
+      name="studentId"
+      type="text"
+      pattern="[0-9]{9}"
+      minlength="9"
+      maxlength="9"
+      aria-describedby="id-help"
+      placeholder="443101234"
+      required
+    />
+    <p id="id-help" class="help">Must contain exactly 9 numeric digits.</p>
+  </div>
+
+  <div class="field">
+    <label for="startDate">4. Target Start Date</label>
+    <input id="startDate" name="startDate" type="date" required />
+  </div>
+
+  <div class="field">
+    <label for="teamSize">5. Team Size</label>
+    <select id="teamSize" name="teamSize">
+      <option value="3">3 members</option>
+      <option value="4">4 members</option>
+      <option value="5">5 members</option>
+    </select>
+  </div>
+
+  <fieldset>
+    <legend>6. Architecture Track</legend>
+    <label><input type="radio" name="track" value="frontend" required /> Frontend</label>
+    <label><input type="radio" name="track" value="backend" /> Backend</label>
+    <label><input type="radio" name="track" value="fullstack" checked /> Full-Stack</label>
+  </fieldset>
+
+  <div class="field">
+    <label for="idea">7. Project Abstract (<span id="charCount">0</span>/500)</label>
+    <textarea id="idea" name="idea" rows="3" maxlength="500" placeholder="Describe problem & target users..." required></textarea>
+  </div>
+
+  <label>
+    <input type="checkbox" id="policy" name="policy" required />
+    8. We confirm backend validation &amp; HTTPS security will be enforced.
+  </label>
+
+  <button type="submit">Submit Validated Proposal</button>
+  <p id="status" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById('proposalForm');
+  const idInput = document.getElementById('studentId');
+  const idea = document.getElementById('idea');
+  const charCount = document.getElementById('charCount');
+
+  idInput.addEventListener('input', () => {
+    idInput.setCustomValidity('');
+    if (!/^\d{9}$/.test(idInput.value)) {
+      idInput.setCustomValidity('Student ID must be exactly 9 digits (0–9).');
+    }
+  });
+
+  idea.addEventListener('input', () => {
+    charCount.textContent = String(idea.value.length);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const payload = {
+      leaderName: form.leaderName.value,
+      email: form.email.value,
+      studentId: form.studentId.value,
+      track: form.track.value,
+    };
+    document.getElementById('status').textContent =
+      '201 Created Preview -> ' + JSON.stringify(payload);
+  });
+</script>

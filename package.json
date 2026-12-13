@@ -1,0 +1,22 @@
+{
+  "name": "webcourse-companion",
+  "private": true,
+  "description": "WebCourse Companion on Firebase \u2014 Hosting, Authentication and Cloud Firestore",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install",
+    "login": "firebase login",
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-webcourse",
+    "dev": "npm --prefix frontend run dev:emulators",
+    "build": "npm --prefix frontend run build",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-webcourse \"node --test tests/firestore.rules.test.mjs\"",
+    "deploy": "firebase deploy --only hosting,firestore",
+    "test": "npm --prefix frontend test",
+    "test:e2e": "firebase emulators:exec --only auth,firestore --project demo-webcourse \"npx playwright test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@playwright/test": "^1.65.2",
+    "firebase": "13.4.0",
+    "firebase-tools": "15.37.0"
+  }
+}

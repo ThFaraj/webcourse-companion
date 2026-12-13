@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+backend/data/local-db.json
+*.log
+frontend/src/data/course.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+CREDENTIALS.local.md
+
+# Lab teaching files (fake values, part of the course content)
+!backend/data/curriculum/labs/**/.env
+test-results/
+playwright-report/
+
+# Private: past exam papers and the exam-vault answer (see frontend/scripts/export-course.cjs)
+backend/data/curriculum/pastExams/

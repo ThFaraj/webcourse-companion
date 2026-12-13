@@ -1,0 +1,141 @@
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 10px; background: #f8fafc; color: #0f172a; font-size: 13px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; margin-bottom: 9px; background: #fff; }
+  button { cursor: pointer; padding: 4px 9px; border-radius: 6px; border: 1px solid #2b2eb3; background: #2b2eb3; color: #fff; font-size: 12px; }
+  .rm-btn { background: #dc2626; border-color: #dc2626; padding: 1px 7px; }
+  input { padding: 4px 7px; border-radius: 5px; border: 1px solid #94a3b8; font-size: 12px; margin: 2px 4px 2px 0; }
+  ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  li { padding: 4px 8px; margin: 3px 0; border-radius: 5px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  li.active-item { background: #dbeafe; border-color: #2563eb; font-weight: 600; }
+  #drawPad { position: relative; height: 95px; border: 2px dashed #64748b; border-radius: 8px; background: #f1f5f9; overflow: hidden; cursor: crosshair; user-select: none; }
+  .dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #2b2eb3; pointer-events: none; transform: translate(-50%, -50%); }
+</style>
+
+<div class="card">
+  <strong id="countOut" style="margin-right:6px;">Count: 0</strong>
+  <button id="incBtn" type="button">+1</button>
+  <button id="decBtn" type="button">-1</button>
+  <button id="resetBtn" type="button">Reset</button>
+  <span style="margin-left:8px;">Live Bio:</span>
+  <input id="bioInput" maxlength="40" placeholder="Type live..." />
+  <small id="charCounter">0 / 40</small>
+</div>
+
+<form id="signupForm" class="card">
+  <strong>Signup Validation (preventDefault):</strong><br />
+  <input id="nameIn" placeholder="Name (>=2)" />
+  <input id="emailIn" placeholder="Email (@)" />
+  <input id="passIn" type="password" placeholder="Password (>=8)" />
+  <button type="submit">Validate</button>
+  <div id="formMsg" style="margin-top:4px;font-size:12px;"></div>
+</form>
+
+<div class="card">
+  <strong>Event Delegation List (Click row to highlight, × to delete):</strong><br />
+  <input id="newTaskIn" placeholder="New dynamic item..." />
+  <button id="addTaskBtn" type="button">Add</button>
+  <ul id="delegatedList">
+    <li><span>Event Bubbling</span><button class="rm-btn" type="button">×</button></li>
+    <li><span>e.target vs e.currentTarget</span><button class="rm-btn" type="button">×</button></li>
+    <li><span>DOMContentLoaded Lifecycle</span><button class="rm-btn" type="button">×</button></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+    <strong>Hold Mouse &amp; Drag to Draw:</strong>
+    <div>
+      <span id="coordReadout" style="margin-right:8px;">X: 0, Y: 0</span>
+      <button id="clearPadBtn" type="button">Clear Pad</button>
+    </div>
+  </div>
+  <div id="drawPad"></div>
+</div>
+
+<script>
+  // 1. Click Counter (+1, -1, Reset)
+  let count = 0;
+  const countOut = document.querySelector("#countOut");
+  const syncCount = () => (countOut.textContent = "Count: " + count);
+  document.querySelector("#incBtn").addEventListener("click", () => { count++; syncCount(); });
+  document.querySelector("#decBtn").addEventListener("click", () => { count--; syncCount(); });
+  document.querySelector("#resetBtn").addEventListener("click", () => { count = 0; syncCount(); });
+
+  // 2. Real-time "input" character counter
+  document.querySelector("#bioInput").addEventListener("input", (e) => {
+    document.querySelector("#charCounter").textContent = e.target.value.length + " / 40";
+  });
+
+  // 3. Form submit validation with e.preventDefault()
+  document.querySelector("#signupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.querySelector("#nameIn").value.trim();
+    const email = document.querySelector("#emailIn").value.trim();
+    const pass = document.querySelector("#passIn").value;
+    const errors = [];
+    if (name.length < 2) errors.push("Name must be >= 2 chars.");
+    if (!email.includes("@")) errors.push("Email must contain '@'.");
+    if (pass.length < 8) errors.push("Password must be >= 8 chars.");
+
+    const msg = document.querySelector("#formMsg");
+    if (errors.length > 0) {
+      msg.style.color = "#dc2626";
+      msg.textContent = errors.join(" ");
+    } else {
+      msg.style.color = "#16a34a";
+      msg.textContent = "Form validated successfully without page reload!";
+    }
+  });
+
+  // 4. Single-listener Event Delegation for both existing & future <li> items
+  const list = document.querySelector("#delegatedList");
+  document.querySelector("#addTaskBtn").addEventListener("click", () => {
+    const input = document.querySelector("#newTaskIn");
+    const val = input.value.trim();
+    if (!val) return;
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = val;
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "rm-btn";
+    rm.textContent = "×";
+    li.append(span, rm);
+    list.appendChild(li);
+    input.value = "";
+  });
+
+  list.addEventListener("click", (e) => {
+    if (e.target.classList.contains("rm-btn")) {
+      e.target.closest("li").remove();
+      return;
+    }
+    const row = e.target.closest("li");
+    if (row) row.classList.toggle("active-item");
+  });
+
+  // 5. Challenge: Mouse coordinate tracking + click-and-drag drawing pad
+  const pad = document.querySelector("#drawPad");
+  const coordReadout = document.querySelector("#coordReadout");
+  let drawing = false;
+
+  pad.addEventListener("mousedown", () => (drawing = true));
+  window.addEventListener("mouseup", () => (drawing = false));
+  pad.addEventListener("mouseleave", () => (drawing = false));
+
+  pad.addEventListener("mousemove", (e) => {
+    if (e.target !== pad) return;
+    coordReadout.textContent = `X: ${e.offsetX}, Y: ${e.offsetY}`;
+    if (drawing) {
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.left = e.offsetX + "px";
+      dot.style.top = e.offsetY + "px";
+      pad.appendChild(dot);
+    }
+  });
+
+  document.querySelector("#clearPadBtn").addEventListener("click", () => {
+    pad.innerHTML = "";
+  });
+</script>

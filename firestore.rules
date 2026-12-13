@@ -1,0 +1,277 @@
+rules_version = '2';
+
+// firestore.rules — Who may read and write what. These run on Google's servers,
+// so they protect the data even if someone edits the website code in their browser.
+//
+// End-to-end encryption is OPTIONAL. A student who turns it on gets their data encrypted in the
+// browser (frontend/src/lib/cryptoVault.js) — these rules can't read it either; they only check the
+// encrypted shape { v: 1, iv, ct }. While users/{uid}.encryption == 'on', ONLY that shape is
+// accepted, so nothing can slip into the database in the clear by mistake. Students who leave it
+// off store normal, validated documents that are still private to them.
+//
+//   users/{uid}                    the owner only: email, role, createdAt, encryption
+//                                  ('off' | 'pending' | 'on' | 'decrypting'), and either
+//                                  name + studentId (plain) or vault + profile (encrypted)
+//   users/{uid}/notes/{id}         the owner only
+//   users/{uid}/examResults/{id}   the owner only; attempts can't be edited
+//   users/{uid}/progress/main      the owner only
+//   users/{uid}/labs/{labId}       the owner only — lab code
+//   site/questionEdits             everyone reads; only admins write
+//   questionReports/{id}           anyone can send a report; only admins read / delete
+//   errorReports/{id}              anyone can send a crash report; only admins read / delete
+//   stats/{yyyy-mm-dd}             anyone can add 1 to one page counter; only admins read
+//
+// Saving study data needs a verified email (Google accounts are verified automatically).
+// To make someone an admin: Firebase console → Firestore → users → their document →
+// change the "role" field from "student" to "admin".
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function verified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    // The owner, with a confirmed email address, may save their own data
+    function canSave(uid) {
+      return isOwner(uid) && verified();
+    }
+
+    // Encryption on: plain documents are refused for this student
+    function mustEncrypt(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.get('encryption', '') == 'on';
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    // An encrypted document: version, 12-byte IV (16 base64 chars) and the ciphertext
+    function encrypted(data, maxSize) {
+      return data is map
+        && data.keys().hasOnly(['v', 'iv', 'ct'])
+        && data.keys().hasAll(['v', 'iv', 'ct'])
+        && data.v == 1
+        && text(data.iv, 16, 16)
+        && text(data.ct, 24, maxSize);
+    }
+
+    // The data key, locked with the passphrase and with the recovery code
+    function validVault(v) {
+      return v is map
+        && v.keys().hasOnly(['v', 'iter', 'salt', 'iv', 'wrapped', 'rIter', 'rSalt', 'rIv', 'rWrapped'])
+        && v.keys().hasAll(['v', 'iter', 'salt', 'iv', 'wrapped', 'rIter', 'rSalt', 'rIv', 'rWrapped'])
+        && v.v == 1
+        && v.iter is int && v.iter >= 100000 && v.iter <= 10000000
+        && v.rIter is int && v.rIter >= 10000 && v.rIter <= 10000000
+        && text(v.salt, 16, 64) && text(v.iv, 16, 16) && text(v.wrapped, 40, 200)
+        && text(v.rSalt, 16, 64) && text(v.rIv, 16, 16) && text(v.rWrapped, 40, 200);
+    }
+
+    function validModule(slug) {
+      return slug in ['html5', 'css3', 'javascript', 'react', 'nodejs'];
+    }
+
+    function validPlainProfile(data) {
+      return (!('name' in data) || text(data.name, 1, 100))
+        && (!('studentId' in data) || (data.studentId is string && data.studentId.size() <= 20));
+    }
+
+    // ----- plain (not encrypted) documents, for students who leave encryption off -----
+    function validNote(data) {
+      return data.keys().hasOnly(['title', 'content', 'moduleSlug', 'mastered', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['title', 'content', 'moduleSlug', 'mastered', 'createdAt', 'updatedAt'])
+        && text(data.title, 1, 200)
+        && text(data.content, 1, 10000)
+        && validModule(data.moduleSlug)
+        && data.mastered is bool
+        && text(data.createdAt, 10, 40)
+        && text(data.updatedAt, 10, 40);
+    }
+
+    function validExamResult(data) {
+      return data.keys().hasOnly(['score', 'total', 'percentage', 'breakdown', 'examType', 'createdAt'])
+        && data.keys().hasAll(['score', 'total', 'percentage', 'breakdown', 'examType', 'createdAt'])
+        && data.total is int && data.total > 0 && data.total <= 500
+        && data.score is int && data.score >= 0 && data.score <= data.total
+        && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
+        && data.breakdown is map && data.breakdown.size() <= 10
+        && data.examType in ['revision', 'midterm', 'final']
+        && text(data.createdAt, 10, 40);
+    }
+
+    function validProgress(data) {
+      return data.keys().hasOnly(['studiedLectures', 'completedLabs', 'passedQuizzes', 'bestExams', 'labSteps', 'pastExams', 'updatedAt'])
+        && data.studiedLectures is list && data.studiedLectures.size() <= 500
+        && data.completedLabs is list && data.completedLabs.size() <= 500
+        && data.passedQuizzes is list && data.passedQuizzes.size() <= 1000
+        && data.bestExams is map && data.bestExams.keys().hasOnly(['revision', 'midterm', 'final'])
+        && (!('labSteps' in data) || (data.labSteps is map && data.labSteps.size() <= 200))
+        && (!('pastExams' in data) || (data.pastExams is map && data.pastExams.size() <= 50))
+        && text(data.updatedAt, 10, 40);
+    }
+
+    function validLab(data) {
+      return data.keys().hasOnly(['files', 'updatedAt'])
+        && data.files is map && data.files.size() <= 30
+        && text(data.updatedAt, 10, 40);
+    }
+
+    function validQuestionEdits(data) {
+      return data.keys().hasOnly(['added', 'removed'])
+        && data.added is list && data.added.size() <= 2000
+        && data.removed is list && data.removed.size() <= 2000;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // Sign-up: always a student, and the email must be the one they signed in with.
+      // Choosing encryption at sign-up ('pending') means no name or student ID in the clear.
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['email', 'role', 'createdAt', 'encryption', 'name', 'studentId'])
+        && request.resource.data.role == 'student'
+        && request.resource.data.email == request.auth.token.email
+        && text(request.resource.data.createdAt, 10, 40)
+        && request.resource.data.get('encryption', 'off') in ['off', 'pending']
+        && !(request.resource.data.get('encryption', 'off') == 'pending'
+             && request.resource.data.keys().hasAny(['name', 'studentId']))
+        && validPlainProfile(request.resource.data);
+
+      // Students may change their name, student ID and encryption settings — never their role or email.
+      // With a vault (encryption on), the name and student ID live inside the encrypted profile only.
+      allow update: if canSave(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['vault', 'profile', 'name', 'studentId', 'encryption'])
+        && request.resource.data.get('encryption', 'off') in ['off', 'pending', 'on', 'decrypting']
+        && ('vault' in request.resource.data
+              ? validVault(request.resource.data.vault)
+                && !request.resource.data.keys().hasAny(['name', 'studentId'])
+                && (!('profile' in request.resource.data) || encrypted(request.resource.data.profile, 4000))
+              : !('profile' in request.resource.data)
+                && request.resource.data.get('encryption', 'off') in ['off', 'pending']
+                && validPlainProfile(request.resource.data));
+
+      // "Delete my account": the owner may delete their profile (their study documents are
+      // deleted one by one first — the rules below already let the owner delete those)
+      allow delete: if isOwner(uid);
+
+      match /notes/{noteId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if canSave(uid)
+          && (encrypted(request.resource.data, 60000)
+              || (!mustEncrypt(uid) && validNote(request.resource.data)));
+      }
+
+      match /examResults/{resultId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if canSave(uid)
+          && (encrypted(request.resource.data, 20000)
+              || (!mustEncrypt(uid) && validExamResult(request.resource.data)));
+        // Attempts can't be edited — only converted between plain and encrypted form
+        // (when the student turns encryption on or off)
+        allow update: if canSave(uid)
+          && (('ct' in resource.data) != ('ct' in request.resource.data))
+          && (encrypted(request.resource.data, 20000)
+              || (!mustEncrypt(uid) && validExamResult(request.resource.data)));
+      }
+
+      match /progress/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if canSave(uid) && docId == 'main'
+          && (encrypted(request.resource.data, 400000)
+              || (!mustEncrypt(uid) && validProgress(request.resource.data)));
+      }
+
+      match /labs/{labId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if canSave(uid)
+          && labId.matches('^[A-Za-z0-9_-]{1,80}$')
+          && (encrypted(request.resource.data, 900000)
+              || (!mustEncrypt(uid) && validLab(request.resource.data)));
+      }
+    }
+
+    match /site/questionEdits {
+      allow read: if true;
+      allow write: if isAdmin() && validQuestionEdits(request.resource.data);
+    }
+
+    // "Report this question" — not linked to any account
+    match /questionReports/{reportId} {
+      allow create: if request.resource.data.keys().hasOnly(['questionId', 'location', 'reason', 'comment', 'createdAt'])
+        && request.resource.data.keys().hasAll(['questionId', 'location', 'reason', 'comment', 'createdAt'])
+        && text(request.resource.data.questionId, 1, 120)
+        && text(request.resource.data.location, 0, 200)
+        && request.resource.data.reason in ['wrong-answer', 'unclear', 'typo', 'other']
+        && text(request.resource.data.comment, 0, 1000)
+        && text(request.resource.data.createdAt, 10, 40);
+      allow read, delete: if isAdmin();
+    }
+
+    // Crash reports — not linked to any account
+    match /errorReports/{reportId} {
+      allow create: if request.resource.data.keys().hasOnly(['message', 'stack', 'path', 'kind', 'userAgent', 'createdAt'])
+        && request.resource.data.keys().hasAll(['message', 'stack', 'path', 'kind', 'userAgent', 'createdAt'])
+        && text(request.resource.data.message, 1, 500)
+        && text(request.resource.data.stack, 0, 4000)
+        && text(request.resource.data.path, 1, 200)
+        && text(request.resource.data.kind, 1, 40)
+        && text(request.resource.data.userAgent, 0, 300)
+        && text(request.resource.data.createdAt, 10, 40);
+      allow read, delete: if isAdmin();
+    }
+
+    // Anonymous visit counters: one document per UTC day, one number per kind of page.
+    // A write may only add exactly 1 to exactly one known counter.
+    function pageKinds() {
+      return ['home', 'lecture', 'lab', 'helpsheet', 'modulequiz', 'revision', 'exam', 'pastexam',
+              'notes', 'progress', 'login', 'privacy', 'other'];
+    }
+
+    // A counter that is left alone, or goes up by exactly one (missing counts as 0)
+    function bumped(before, after, key) {
+      return !after.diff(before).affectedKeys().hasAny([key])
+        || (after[key] is int && after[key] == before.get(key, 0) + 1);
+    }
+
+    function eachBumpedByOne(before, after) {
+      return bumped(before, after, 'home') && bumped(before, after, 'lecture')
+        && bumped(before, after, 'lab') && bumped(before, after, 'helpsheet')
+        && bumped(before, after, 'modulequiz') && bumped(before, after, 'revision')
+        && bumped(before, after, 'exam') && bumped(before, after, 'pastexam')
+        && bumped(before, after, 'notes') && bumped(before, after, 'progress')
+        && bumped(before, after, 'login') && bumped(before, after, 'privacy')
+        && bumped(before, after, 'other');
+    }
+
+    match /stats/{day} {
+      allow read: if isAdmin();
+      allow create: if day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(pageKinds())
+        && request.resource.data.keys().size() == 1
+        && eachBumpedByOne({}, request.resource.data);
+      allow update: if request.resource.data.keys().hasOnly(pageKinds())
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && eachBumpedByOne(resource.data, request.resource.data);
+    }
+
+    // Everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

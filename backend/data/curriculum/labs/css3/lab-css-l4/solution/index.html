@@ -1,0 +1,98 @@
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 10px;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    grid-template-areas:
+      "header  header"
+      "sidebar main";
+    gap: 10px;
+    min-height: 250px;
+  }
+
+  .topbar {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #005a32;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+
+  .search-pill {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.82rem;
+  }
+
+  .main {
+    grid-area: main;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+
+  .tile {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .tile.featured {
+    grid-column: 1 / -1;
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+</style>
+
+<div class="dashboard">
+  <header class="topbar">
+    <strong>WEB 101</strong>
+    <span class="search-pill">Search modules (flex: 1)...</span>
+    <span style="font-size: 0.8rem;">Profile</span>
+  </header>
+
+  <aside class="sidebar">
+    <strong>Tracks</strong>
+    <p style="margin: 6px 0 0; color: #475569;">HTML5<br>CSS3<br>JavaScript<br>React</p>
+  </aside>
+
+  <main class="main">
+    <div class="card-grid">
+      <div class="tile featured">★ Featured Hero Tile (Spans Full Grid Row)</div>
+      <div class="tile">1. Selectors</div>
+      <div class="tile">2. Specificity</div>
+      <div class="tile">3. Box Model</div>
+      <div class="tile">4. Flex &amp; Grid</div>
+    </div>
+  </main>
+</div>

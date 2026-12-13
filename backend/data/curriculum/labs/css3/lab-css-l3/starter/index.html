@@ -1,0 +1,77 @@
+<style>
+  /* TODO 1: Add universal box-sizing: border-box reset on *, *::before, *::after */
+
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  /* TODO 2: Make .sticky-bar position: sticky; top: 0; z-index: 20; */
+  .sticky-bar {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  /* TODO 3: Set position: relative, max-width: 420px, margin: 14px auto, and linear-gradient(135deg, #005a32, #0d9488) */
+  .hero-card {
+    background: #005a32;
+    color: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 3px solid #a7f3d0;
+  }
+
+  /* TODO 4: Pin .corner-badge to top-right inside .hero-card with position: absolute; top: 12px; right: 12px; */
+  .corner-badge {
+    background: #fde047;
+    color: #052e16;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .pill-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+
+  /* TODO 5: Center .log-box (max-width: 420px; margin: 0 auto 24px) and set max-height: 78px; overflow: auto; */
+  .log-box {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+</style>
+
+<header class="sticky-bar">📌 Campus Portal — Scroll to test position: sticky + z-index</header>
+
+<section class="hero-card">
+  <span class="corner-badge">LIVE LAB</span>
+  <h3 style="margin: 0 0 6px;">Box Model &amp; Positioning</h3>
+  <p style="margin: 0; font-size: 0.9rem; color: #ecfdf5;">
+    Centered via margin: 14px auto with border-box sizing and an anchored badge.
+  </p>
+  <a class="pill-btn" href="#details">inline-block Action</a>
+</section>
+
+<div class="log-box">
+  <p style="margin: 0 0 6px;"><strong>Overflow Log (auto scrollbar):</strong></p>
+  <p style="margin: 0 0 6px;">1. Content box sized cleanly inside border-box.</p>
+  <p style="margin: 0 0 6px;">2. Vertical margins collapsed predictably.</p>
+  <p style="margin: 0;">3. Extra lines trigger a vertical scrollbar automatically!</p>
+</div>
