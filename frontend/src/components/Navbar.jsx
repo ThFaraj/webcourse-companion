@@ -21,7 +21,7 @@ export default function Navbar() {
       <div className="container">
         <nav className="navbar" aria-label="Main navigation">
           <Link to="/" className="brand">
-            <span className="brand-pill">&lt;/&gt;</span>
+            <img className="brand-logo" src="/favicon.svg" alt="" width="30" height="30" />
             <span>WebCourse Companion</span>
           </Link>
 
