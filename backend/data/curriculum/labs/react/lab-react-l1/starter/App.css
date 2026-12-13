@@ -1,0 +1,12 @@
+/* App.css — imported by App.jsx (Vite bundles CSS imports too). Already done for you. */
+body { margin: 0; padding: 0; background: #f1f5f9; }
+.spa-header { background: #2b2eb3; color: #fff; padding: 14px 20px; }
+.spa-header h1 { margin: 0; font-size: 1.25rem; }
+.spa-main { padding: 18px 20px; display: grid; gap: 14px; }
+.profile-banner { background: #fff; border-radius: 10px; padding: 12px 16px; border: 1px solid #cbd5e1; }
+.profile-banner h2 { margin: 0 0 4px; }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.course-card { background: #fff; border-radius: 10px; padding: 12px 14px; border-top: 4px solid #38bdf8; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.course-card p { margin: 4px 0; }
+.course-title { margin: 0 0 6px; font-size: 1rem; color: #1e1b4b; }
+.spa-footer { text-align: center; color: #475569; font-size: .85rem; padding: 10px; }

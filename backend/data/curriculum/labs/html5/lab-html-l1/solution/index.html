@@ -1,0 +1,57 @@
+<!-- HTML Lab 1 Solution: Semantic Personal Profile Page -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 14px; color: #1e293b; line-height: 1.5; }
+  .skip-link { display: inline-block; margin-bottom: 8px; font-size: 0.82rem; color: #004475; font-weight: 600; }
+  header { background: #004475; color: #fff; padding: 14px 16px; border-radius: 8px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  nav { margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+  nav a { color: #bae6fd; font-weight: 600; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 14px 2px; display: grid; gap: 14px; }
+  article { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #f8fafc; margin-top: 8px; }
+  article h3 { margin: 0 0 6px; color: #004475; }
+  footer { border-top: 2px solid #e2e8f0; padding-top: 10px; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <h1>Saad Al-Mansour — Portfolio</h1>
+  <nav aria-label="Profile sections">
+    <a href="#about">About</a>
+    <a href="#projects">Jump to Projects</a>
+    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+      GitHub Profile ↗
+    </a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      Senior <strong>Software Engineering</strong> student focusing on
+      <em>accessible, standards-compliant</em> web applications.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Selected Course Projects</h2>
+    <article>
+      <h3>Campus Smart Study Portal</h3>
+      <p>Built with semantic HTML5 landmarks, responsive CSS3, and Express APIs.</p>
+    </article>
+    <article>
+      <h3>Campus Lost &amp; Found Tracker</h3>
+      <p>Validated with W3C HTML Validator and Chrome Accessibility Tree.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 College of Computing</span>
+  <span>
+    <a href="mailto:saad@example.edu">Email Saad</a> ·
+    <a href="tel:+966 11 555 0100">Call Office</a>
+  </span>
+</footer>

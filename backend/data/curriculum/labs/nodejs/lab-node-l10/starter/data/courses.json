@@ -1,0 +1,7 @@
+[
+  { "code": "WEB101", "title": "Web Application Development", "dept": "SWE", "credits": 3 },
+  { "code": "SWE321", "title": "Software Design and Architecture", "dept": "SWE", "credits": 3 },
+  { "code": "CSC311", "title": "Design and Analysis of Algorithms", "dept": "CS", "credits": 3 },
+  { "code": "IS230", "title": "Database Systems", "dept": "IS", "credits": 3 },
+  { "code": "SWE499", "title": "Capstone Project Preparation", "dept": "SWE", "credits": 2 }
+]

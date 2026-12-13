@@ -1,0 +1,61 @@
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 10px; background: #f8fafc; color: #0f172a; font-size: 13px; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; margin-bottom: 9px; background: #fff; }
+  button { cursor: pointer; padding: 4px 9px; border-radius: 6px; border: 1px solid #2b2eb3; background: #2b2eb3; color: #fff; font-size: 12px; }
+  input { padding: 4px 7px; border-radius: 5px; border: 1px solid #94a3b8; font-size: 12px; margin: 2px 4px 2px 0; }
+  ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  li { padding: 4px 8px; margin: 3px 0; border-radius: 5px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; cursor: pointer; }
+  li.active-item { background: #dbeafe; border-color: #2563eb; font-weight: 600; }
+  #drawPad { position: relative; height: 95px; border: 2px dashed #64748b; border-radius: 8px; background: #f1f5f9; overflow: hidden; cursor: crosshair; user-select: none; }
+  .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #2b2eb3; pointer-events: none; }
+</style>
+
+<div class="card">
+  <strong id="countOut">Count: 0</strong>
+  <button id="incBtn" type="button">+1</button>
+  <button id="decBtn" type="button">-1</button>
+  <button id="resetBtn" type="button">Reset</button>
+  <span style="margin-left:10px;">Live Bio:</span>
+  <input id="bioInput" maxlength="40" placeholder="Type live..." />
+  <small id="charCounter">0 / 40</small>
+</div>
+
+<form id="signupForm" class="card">
+  <strong>Signup Validation:</strong><br />
+  <input id="nameIn" placeholder="Name (>=2)" />
+  <input id="emailIn" placeholder="Email (@)" />
+  <input id="passIn" type="password" placeholder="Password (>=8)" />
+  <button type="submit">Validate</button>
+  <div id="formMsg" style="margin-top:4px;font-size:12px;"></div>
+</form>
+
+<div class="card">
+  <strong>Event Delegation List (Click item to highlight, × to delete):</strong><br />
+  <input id="newTaskIn" placeholder="New dynamic item..." />
+  <button id="addTaskBtn" type="button">Add</button>
+  <ul id="delegatedList">
+    <li><span>Event Bubbling</span><button class="rm-btn" type="button">×</button></li>
+    <li><span>e.target vs e.currentTarget</span><button class="rm-btn" type="button">×</button></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+    <strong>Mouse Tracker &amp; Hold-to-Draw Pad:</strong>
+    <span id="coordReadout">X: 0, Y: 0</span>
+  </div>
+  <div id="drawPad"></div>
+</div>
+
+<script>
+  // TODO 1: Wire +1, -1, and Reset buttons to update count & #countOut
+  let count = 0;
+
+  // TODO 2: Listen to "input" on #bioInput to update #charCounter ("X / 40")
+
+  // TODO 3: Handle "submit" on #signupForm (call e.preventDefault()!) and validate fields
+
+  // TODO 4: Add dynamic items on #addTaskBtn AND handle both highlight + delete via ONE listener on #delegatedList
+
+  // TODO 5: Track mousemove (e.offsetX, e.offsetY) on #drawPad & draw .dot spans while mouse is pressed
+</script>

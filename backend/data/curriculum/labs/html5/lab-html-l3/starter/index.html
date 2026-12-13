@@ -1,0 +1,58 @@
+<!-- HTML Lab 3: Project Proposal Form with Native & Custom Validation -->
+<style>
+  body { font-family: system-ui, sans-serif; padding: 12px; color: #1e293b; }
+  form { display: grid; gap: 10px; max-width: 460px; }
+  .field { display: grid; gap: 4px; }
+  label { font-weight: 600; font-size: 0.9rem; }
+  input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+    padding: 7px 9px; border: 2px solid #cbd5e1; border-radius: 6px; font: inherit;
+  }
+  input:not([type="radio"]):not([type="checkbox"]):valid, textarea:valid { border-color: #00695c; }
+  input:not([type="radio"]):not([type="checkbox"]):invalid:focus { border-color: #b00020; }
+  fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; }
+  legend { font-weight: 700; color: #004475; padding: 0 4px; }
+  .help { margin: 0; font-size: 0.78rem; color: #475569; }
+  button { padding: 9px 14px; background: #004475; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  #status { font-weight: 600; color: #00695c; margin: 4px 0 0; }
+</style>
+
+<form id="proposalForm" action="/api/proposals" method="post">
+  <div class="field">
+    <label for="leaderName">Team Leader Name</label>
+    <input id="leaderName" name="leaderName" type="text" required />
+  </div>
+
+  <div class="field">
+    <label for="uniEmail">University Email</label>
+    <!-- TODO 1: Add required type="email" input -->
+    <input id="uniEmail" name="email" type="text" />
+  </div>
+
+  <div class="field">
+    <label for="studentId">9-Digit Student ID</label>
+    <!-- TODO 2: Add pattern="[0-9]{9}", minlength="9", maxlength="9", aria-describedby="id-help", required -->
+    <input id="studentId" name="studentId" type="text" />
+    <p id="id-help" class="help">Must be exactly 9 digits (e.g., 443101234).</p>
+  </div>
+
+  <!-- TODO 3: Add Project Start Date (type="date") and Team Size (<select>) -->
+
+  <!-- TODO 4: Add <fieldset> + <legend>Project Track</legend> with radio buttons sharing name="track" -->
+
+  <!-- TODO 5: Add <textarea maxlength="500"> + live counter + required terms checkbox -->
+
+  <button type="submit">Submit Proposal</button>
+  <p id="status" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById('proposalForm');
+  const idInput = document.getElementById('studentId');
+
+  // TODO: Attach 'input' listener on idInput using setCustomValidity('')
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('status').textContent =
+      'Proposal validated! Ready to POST JSON to /api/proposals.';
+  });
+</script>
