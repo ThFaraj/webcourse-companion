@@ -361,13 +361,13 @@ textarea:focus-visible {
 }
 
 /* Hero du'a card — a minimal plaque of glossy jet-black glass.
-   Everything is pure black (no grey shading); the glass look comes from light, not colour.
-   Light comes from the TOP-LEFT, matching the hero banner's own shading (lighter top-left,
-   darker bottom-right), so every reflection, edge highlight and the shadow agree with it:
-   - a polished rim: the edge glints brightly at the top-left and fades to black at the bottom-right
-   - a soft hot spot where the light hits the top-left corner
-   - a broad diagonal reflection with a crisp edge, and a thin parallel streak beyond it
-   - a slight bevel (thickness) and a drop shadow cast down and to the right */
+   Pure black throughout; the glass look comes only from sharp, bright reflections (not soft fades).
+   Light comes from the TOP-LEFT, matching the hero banner's shading, so:
+   - the polished edge glints bright white along the top-left and goes dark toward the bottom-right
+   - a crisp glint sits on the top-left corner
+   - a reflected "window" crosses the glass: a hard-edged pale band with a bright line along its edge,
+     followed by two thin bright streaks, all at the same diagonal angle
+   - the shadow falls down and to the right */
 .hero-dua {
   position: relative;
   justify-self: center;
@@ -378,14 +378,14 @@ textarea:focus-visible {
     linear-gradient(#000, #000) padding-box,
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.75) 0%,
-      rgba(255, 255, 255, 0.18) 22%,
-      rgba(255, 255, 255, 0.04) 50%,
-      rgba(255, 255, 255, 0.1) 100%
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.85) 8%,
+      rgba(255, 255, 255, 0.2) 24%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0.05) 85%,
+      rgba(255, 255, 255, 0.25) 100%
     ) border-box;
   box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.22),
-    inset -2px -2px 3px rgba(0, 0, 0, 0.9),
     6px 12px 24px rgba(0, 0, 0, 0.65),
     2px 3px 6px rgba(0, 0, 0, 0.5);
 }
@@ -398,24 +398,17 @@ textarea:focus-visible {
   border-radius: 11px;
   pointer-events: none;
   background:
-    /* hot spot in the top-left corner */
-    radial-gradient(ellipse 45% 55% at 8% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
-    /* thin parallel streak further along the glass */
-    linear-gradient(
-      125deg,
-      transparent 49%,
-      rgba(255, 255, 255, 0.07) 49.5%,
-      rgba(255, 255, 255, 0.07) 53%,
-      transparent 53.5%
-    ),
-    /* the main reflection, cut off in a crisp diagonal line */
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.2) 0%,
-      rgba(255, 255, 255, 0.07) 30%,
-      rgba(255, 255, 255, 0.04) 42%,
-      transparent 42.5%
-    );
+    /* the glint on the top-left corner: a small, very bright point */
+    radial-gradient(circle at 7px 7px, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.5) 1.5px, transparent 7px),
+    /* two thin bright streaks after the window */
+    linear-gradient(118deg,
+      transparent 47%, rgba(255, 255, 255, 0.28) 47%, rgba(255, 255, 255, 0.28) 48.2%, transparent 48.2%,
+      transparent 51%, rgba(255, 255, 255, 0.14) 51%, rgba(255, 255, 255, 0.14) 51.6%, transparent 51.6%),
+    /* the reflected window: an even pale pane, with a bright hard line on its lower edge */
+    linear-gradient(118deg,
+      rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.11) 33%,
+      rgba(255, 255, 255, 0.45) 33%, rgba(255, 255, 255, 0.45) 33.8%,
+      transparent 33.8%);
 }
 
 .hero-dua-panel {
@@ -424,10 +417,6 @@ textarea:focus-visible {
   /* Inlaid line in true yellow-gold (not the orange-leaning darkgoldenrod) */
   border: 1px solid #c2a42e;
   background: #000;
-  /* fine highlight where the light catches the inner edge, and a little depth below it */
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 12px rgba(0, 0, 0, 0.9);
   text-align: center;
 }
 
