@@ -189,17 +189,12 @@ a:hover {
   text-decoration: none;
 }
 
-.brand-pill {
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 0.76rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  letter-spacing: 0.03em;
-}
-
-[data-theme='dark'] .brand-pill {
-  color: #0b1120;
+/* The site logo (gold-framed browser window with </>) beside the site name */
+.brand-logo {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -393,7 +388,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 3px;
   pointer-events: none;
-  --pin: radial-gradient(circle at 35% 35%, #fff1b8 0, #d4af37 1.4px, #7a5a0c 2.6px, transparent 3.2px);
+  --pin: radial-gradient(circle at 35% 35%, #fbf0b6 0, #e0ca5c 1.4px, #725e1d 2.6px, transparent 3.2px);
   background:
     var(--pin) top left / 7px 7px no-repeat,
     var(--pin) top right / 7px 7px no-repeat,
@@ -406,7 +401,8 @@ textarea:focus-visible {
 .hero-dua-panel {
   padding: 0.85rem 1.5rem;
   border-radius: 6px;
-  border: 1px solid #b8860b;
+  /* Inlaid line in true yellow-gold (not the orange-leaning darkgoldenrod) */
+  border: 1px solid #c2a42e;
   background:
     linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.035) 50%, transparent 65%),
     var(--wood-grain) -90px -45px / 420px 220px,
@@ -425,8 +421,8 @@ textarea:focus-visible {
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.9;
-  /* Gilded letters cut into the wood: solid pure gold, dark cut edge above, light lip below */
-  color: #d4af37;
+  /* Gilded letters cut into the wood: bright yellow-gold, dark cut edge above, light lip below */
+  color: #e0ca5c;
   text-shadow:
     0 -1px 1px rgba(0, 0, 0, 0.85),
     0 1px 0 rgba(255, 255, 255, 0.12);
@@ -3601,5 +3597,82 @@ textarea:focus-visible {
 @media (hover: none), (max-width: 700px) {
   .pixel-pad {
     display: grid;
+  }
+}
+
+/* "Star us on GitHub" strip at the top of the home page: slim, calm, dismissible */
+.star-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.star-banner-text {
+  flex: 1;
+  margin: 0;
+  line-height: 1.4;
+}
+.star-banner-star {
+  color: var(--gold);
+  margin-right: 0.4rem;
+}
+.star-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.star-banner-link:hover {
+  border-color: var(--gold);
+}
+.star-banner-link:focus-visible,
+.star-banner-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.star-banner-close {
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.star-banner-close:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+@media (max-width: 600px) {
+  .star-banner {
+    position: relative;
+    flex-wrap: wrap;
+    padding: 0.6rem 2.4rem 0.65rem 0.85rem;
+  }
+  .star-banner-text {
+    flex-basis: 100%;
+  }
+  .star-banner-close {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
   }
 }

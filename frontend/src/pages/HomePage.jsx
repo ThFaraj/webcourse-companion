@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api';
 import ModuleCard from '../components/ModuleCard';
+import StarBanner from '../components/StarBanner';
 import {
   getBestLocalExam,
   getCompletedLabs,
@@ -110,6 +111,7 @@ export default function HomePage() {
 
   return (
     <div className="section-stack">
+      <StarBanner />
       <section className="hero">
         <div className="hero-main">
           <h1>WebCourse Companion</h1>
