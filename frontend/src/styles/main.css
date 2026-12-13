@@ -361,11 +361,11 @@ textarea:focus-visible {
 }
 
 /* Hero du'a card — a minimal plaque of glossy jet-black glass.
-   Pure black throughout; the glass look comes only from sharp, bright reflections (not soft fades).
-   Light comes from the TOP-LEFT, matching the hero banner's shading, so:
-   - the polished edge glints bright white along the top-left and goes dark toward the bottom-right
-   - a crisp glint sits on the top-left corner
-   - the shadow falls down and to the right */
+   Pure black throughout; the glass look comes only from light catching it.
+   Light comes from the LEFT, level with the middle of the card, so:
+   - the polished edge shines brightest in the middle of the left side and fades away along the
+     top, bottom and right
+   - the shadow falls to the right */
 .hero-dua {
   position: relative;
   justify-self: center;
@@ -374,30 +374,17 @@ textarea:focus-visible {
   border: 1px solid transparent;
   background:
     linear-gradient(#000, #000) padding-box,
-    linear-gradient(
-      135deg,
+    radial-gradient(
+      ellipse 75% 130% at 0% 50%,
       #ffffff 0%,
-      rgba(255, 255, 255, 0.85) 8%,
-      rgba(255, 255, 255, 0.2) 24%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0.05) 85%,
-      rgba(255, 255, 255, 0.25) 100%
+      rgba(255, 255, 255, 0.8) 12%,
+      rgba(255, 255, 255, 0.25) 40%,
+      rgba(255, 255, 255, 0.07) 75%,
+      rgba(255, 255, 255, 0.05) 100%
     ) border-box;
   box-shadow:
-    6px 12px 24px rgba(0, 0, 0, 0.65),
-    2px 3px 6px rgba(0, 0, 0, 0.5);
-}
-
-/* The corner glint, laid over the plaque */
-.hero-dua::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 11px;
-  pointer-events: none;
-  background:
-    /* the glint on the top-left corner: a small, very bright point */
-    radial-gradient(circle at 7px 7px, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.5) 1.5px, transparent 7px);
+    12px 6px 24px rgba(0, 0, 0, 0.65),
+    3px 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .hero-dua-panel {
