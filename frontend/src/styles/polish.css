@@ -1,0 +1,171 @@
+/* Visual polish layer: loads after main.css, changes no markup. */
+:root{
+  --shadow:0 1px 2px rgba(24,24,27,.05),0 8px 24px -10px rgba(24,24,27,.14);
+  --shadow-lift:0 2px 4px rgba(24,24,27,.06),0 18px 36px -14px rgba(24,24,27,.26);
+  --radius:14px; --mod-accent:var(--text); --mod-edge:var(--border);
+}
+[data-theme='dark']{
+  --border:#2c2c31; --surface-subtle:#121215;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.7);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.4),0 22px 44px -16px rgba(0,0,0,.9);
+}
+/* Same module colours; a lighter tint is used for text and dots on dark cards */
+.module-theme,.revision-card{--mod-accent:var(--mod-banner);--mod-edge:color-mix(in srgb,var(--mod-banner) 45%,var(--border))}
+[data-theme='dark'] .module-theme{--mod-accent:#9a9dff}
+[data-theme='dark'] .module-theme[data-module='html5']{--mod-accent:#62b2ea}
+[data-theme='dark'] .module-theme[data-module='css3']{--mod-accent:#46c48b}
+[data-theme='dark'] .revision-card{--mod-accent:#f87171}
+[data-theme='dark'] :is(.module-theme,.revision-card){--mod-edge:color-mix(in srgb,var(--mod-accent) 32%,var(--border))}
+
+/* Title band: the title rests on the deepest shade and the two brighter shades fan out at the end,
+   so no seam cuts through the words */
+.slide-card{--band:linear-gradient(105deg,var(--mod-banner-dark) 62%,var(--mod-banner-mid) 62.1% 81%,var(--mod-banner) 81.1%)}
+.module-card{--band:linear-gradient(105deg,var(--card-step-1) 66%,var(--card-step-2) 66.2% 83%,var(--card-step-3) 83.2%)}
+[data-module='nodejs'] .slide-card{--mod-banner-mid:#20238a} /* indigo throughout, like its home card */
+
+body{-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 460px at 50% -80px,color-mix(in srgb,var(--gold) 9%,transparent),transparent 72%);background-repeat:no-repeat}
+h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
+.section-stack{gap:1.5rem}
+
+/* Navigation */
+.nav-link{position:relative}
+.site-header .nav-link.active{background:transparent;color:var(--text)}
+.site-header .nav-link.active::after{content:'';position:absolute;left:.8rem;right:.8rem;bottom:.02rem;height:2px;border-radius:2px;background:var(--gold-line)}
+.btn{border-radius:9px;transition:transform .15s,background-color .15s,border-color .15s,box-shadow .15s}
+.btn-outline{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.btn-outline:hover{border-color:var(--gold)}
+
+/* Banners: home hero and lecture cover share one recipe */
+.hero,.beamer-cover{border-radius:18px;padding:2.3rem 2.4rem;
+  box-shadow:var(--shadow-lift),inset 0 1px 0 rgba(255,255,255,.07)}
+.hero h1,.beamer-title-pill h1{font-size:clamp(1.65rem,3.2vw,2.35rem);line-height:1.15;letter-spacing:-.028em;color:#fff}
+.stat-pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}
+.beamer-cover{border:var(--gold-width) solid transparent;gap:1.1rem;
+  background:
+    linear-gradient(125deg,var(--mod-banner) 0%,color-mix(in srgb,var(--mod-banner-dark) 65%,#18181b) 48%,#0d0d10 100%) padding-box,
+    var(--gold-gradient) border-box}
+.beamer-title-pill{background:none;box-shadow:none;padding:0;text-align:left}
+.beamer-title-pill p{color:#d9dade;margin-top:.5rem}
+.beamer-meta{width:fit-content;color:#fafafa;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:99px;padding:.36rem .9rem;font-size:.86rem;font-variant-numeric:tabular-nums}
+.beamer-meta strong{font-weight:500}
+.beamer-cover .subtabs{justify-content:flex-start!important;gap:.35rem;border-top:1px solid rgba(255,255,255,.12);padding-top:1rem}
+.beamer-cover .nav-link{color:#c9cad0}
+.beamer-cover .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.beamer-cover .nav-link.active{background:#f4f4f5;color:#18181b}
+
+/* Banners without the du'a card read top to bottom */
+.hero:not(:has(.hero-dua)){display:block}
+.hero:not(:has(.hero-dua))>:last-child{margin-bottom:0}
+
+/* Search */
+.home-search-icon{font-size:0;width:19px;height:19px;background:var(--text-muted);opacity:1;
+  --i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E");
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.home-search-input{border-width:1px;font-size:1.02rem;transition:border-color .15s,box-shadow .15s}
+.home-search{margin:.6rem auto 1.9rem}
+.home-chip,.home-module-select{transition:border-color .15s,background-color .15s}
+
+/* Cards: home modules and lecture sections share one recipe */
+.module-card,.slide-card{border:1px solid var(--mod-edge);border-radius:var(--radius);background:var(--surface)}
+.module-card{padding:0 1.25rem 1.35rem;gap:.85rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--mod-accent)}
+.module-card .module-card-strip{display:none}
+/* Only the title sits in the band; the lecture label moves just below it */
+.module-card.module-card>:is(h2,h3){order:-1;display:flex;align-items:center;margin:0 -1.25rem;padding:.72rem 1.25rem;
+  background:var(--band);border-bottom:1.5px solid var(--gold);border-radius:13px 13px 0 0;
+  color:#fff;font-size:1.12rem!important;font-weight:750;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.home-card-grid .module-card.module-card>h3{min-height:calc(2.5em + 1.44rem)}
+.module-card>.card-top .badge:not(.badge-success,.badge-warning){background:color-mix(in srgb,var(--mod-accent) 13%,transparent);color:var(--mod-accent);font-weight:600}
+.card-highlights{gap:.45rem}
+.card-highlights li::marker{color:var(--mod-accent)}
+.progress-track{height:7px;border:0;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.module-card .progress-fill{background:linear-gradient(90deg,var(--mod-banner),var(--mod-accent))!important}
+[data-theme='light'] .module-card .progress-fill{background:var(--mod-banner)!important}
+
+/* Three-shade header band: the module's stepped colours sit behind the title */
+.slide-card-bar{padding:.8rem 1.45rem;color:rgba(255,255,255,.88);background:var(--band);border-bottom:1.5px solid var(--gold)}
+.slide-card-bar :is(h2,h3){color:#fff;font-size:1.34rem;font-weight:800;letter-spacing:-.015em;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.slide-card-bar>span{flex-shrink:0;font-size:.76rem!important;opacity:1!important;padding:.16rem .6rem;border-radius:99px;background:rgba(0,0,0,.28);color:#f1f1f3}
+@media(max-width:600px){.slide-card-bar{flex-wrap:wrap;gap:.45rem .75rem;padding:.75rem 1.1rem}.slide-card-bar :is(h2,h3){font-size:1.15rem}}
+.slide-card-bar .btn-outline{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.slide-card-bar .btn-outline:hover{background:rgba(255,255,255,.22)}
+.slide-card .badge:not(.badge-success,.badge-warning){background:color-mix(in srgb,var(--mod-accent) 13%,transparent);color:var(--mod-accent);font-weight:600}
+.slide-card-body{padding:1.2rem 1.45rem 1.4rem;gap:1rem}
+.slide-bullets{gap:.6rem;font-size:.95rem}
+.slide-bullets li::before{background:radial-gradient(circle at 32% 32%,#fff 6%,var(--mod-accent) 55%,var(--mod-banner-dark) 100%)}
+.slide-insight{border:1px solid var(--mod-edge);border-radius:11px;background:color-mix(in srgb,var(--mod-accent) 7%,var(--surface))}
+[data-theme='dark'] .slide-insight{background:color-mix(in srgb,var(--mod-accent) 8%,var(--surface))}
+.slide-insight-head{background:none;color:var(--mod-accent);padding:.8rem 1.1rem 0}
+.slide-insight-body{padding:.35rem 1.1rem .95rem}
+.code-listing{border:1px solid var(--mod-edge);border-radius:11px;padding:1rem 1.1rem}
+[data-theme='dark'] .code-listing{background:#0c0d12;border-color:var(--mod-edge)}
+[data-theme='dark'] .inline-code{color:color-mix(in srgb,var(--mod-accent) 55%,#fff)}
+.table-wrapper{border:1px solid var(--border);border-radius:11px}
+.ref-table caption{padding:.75rem .85rem 0}
+.ref-table tbody tr:last-child td{border-bottom:0}
+
+/* Lecture side rail */
+.lecture-sidebar{border-color:var(--mod-edge,var(--border));padding:1rem}
+.lecture-sidebar>strong{color:var(--mod-accent)!important}
+.lecture-nav-item{border-left:3px solid transparent;border-radius:9px}
+.lecture-nav-item.active{background:color-mix(in srgb,var(--mod-accent) 14%,var(--surface))!important;color:var(--text)!important;border-left-color:var(--mod-accent)!important}
+.sticky-appendix-btn{font-size:.86rem;padding-inline:.6rem;border:1px solid color-mix(in srgb,#fff 14%,var(--mod-banner))}
+
+/* Quiz */
+.quiz-question{border-radius:12px;padding:1.15rem}
+.quiz-option{transition:border-color .15s,background-color .15s}
+.quiz-option:hover{border-color:var(--mod-accent)}
+.quiz-option input{accent-color:var(--mod-accent)}
+
+:is(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.lecture-shell{grid-template-columns:minmax(0,1fr)}.hero,.beamer-cover{padding:1.5rem 1.35rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.module-card:hover{transform:none}}
+
+/* ---- Pages beyond the home page and lectures ---- */
+
+/* Help sheet: the exam-traps card keeps its warning red */
+.slide-card-danger{--mod-accent:#8b0000;--band:linear-gradient(105deg,#3d0303 62%,#640707 62.1% 81%,#8b0000 81.1%);
+  --mod-edge:color-mix(in srgb,#8b0000 45%,var(--border))}
+[data-theme='dark'] .slide-card-danger{--mod-accent:#f87171;--mod-edge:color-mix(in srgb,#f87171 32%,var(--border))}
+.trap-box{border-radius:11px}
+
+/* Revision hub and past papers: keep the room their patches need */
+.past-exam-card{padding-top:3.1rem}
+.module-card.revision-hub-card>:is(h2,h3){padding-top:1.5rem}
+.past-exam-card,.solutions-bar{border-radius:var(--radius)}
+
+/* Labs */
+.lab-strip,.lab-workspace{border-color:var(--mod-edge)}
+.lab-workspace.is-focus{border:none}
+.lab-strip-item{transition:border-color .15s,background-color .15s}
+.lab-strip-item:hover,.lab-tool-btn:hover,.lab-collapse-btn:hover,.lab-preset:hover{border-color:var(--mod-accent)}
+.lab-tool-btn.is-on,[data-theme='dark'] .lab-tool-btn.is-on,
+.lab-edge-rail:hover,[data-theme='dark'] .lab-edge-rail:hover{
+  background:color-mix(in srgb,var(--mod-accent) 14%,var(--surface));color:var(--mod-accent)}
+.lab-tool-btn.is-on{border-color:var(--mod-accent)}
+[data-theme='dark'] .lab-story-head h2{color:var(--text)}
+[data-theme='dark'] :is(.lab-lecture-link a,.lab-story-nav a,.lab-link-btn){color:var(--mod-accent)}
+.lab-solution-btn{border-color:var(--mod-accent)}
+.lab-resizer:hover,.lab-resizer:focus-visible{background:var(--mod-accent)}
+
+/* Appendix drawer: same title band as the sections */
+.appendix-header{background:linear-gradient(105deg,var(--mod-banner-dark,#18181b) 62%,var(--mod-banner-mid,#27272a) 62.1% 81%,var(--mod-banner,#3f3f46) 81.1%)!important;border-bottom:1.5px solid var(--gold)}
+.appendix-concepts li::marker{color:var(--mod-accent)}
+.appendix-syntax-card{border-radius:11px}
+
+/* Forms, notes, progress, account */
+.field :is(input,select,textarea){border-radius:9px;transition:border-color .15s,box-shadow .15s}
+.field :is(input,select,textarea):focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 24%,transparent)}
+
+/* Long unbroken code in questions and answers wraps instead of widening the page on phones */
+.card>p,.quiz-question p,.quiz-option>span{min-width:0;overflow-wrap:anywhere}
+
+/* Appendix close button: quiet glass circle, red only on hover. The X is drawn, so it is always centred */
+.appendix-close-btn{position:relative;width:2.1rem;height:2.1rem;border-radius:50%;font-size:0;
+  background:rgba(0,0,0,.28);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent)}
+.appendix-close-btn::before,.appendix-close-btn::after{content:'';position:absolute;left:50%;top:50%;width:.85rem;height:1.75px;
+  border-radius:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+.appendix-close-btn::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.appendix-close-btn:hover{background:#b91c1c;border-color:rgba(255,255,255,.45)}

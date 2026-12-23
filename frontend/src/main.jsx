@@ -13,6 +13,8 @@ import { installGlobalErrorHandlers } from './lib/monitoring';
 // Installed from npm, so the font files ship with the site instead of loading from Google.
 import '@fontsource/aref-ruqaa/arabic-700.css';
 import './styles/main.css';
+// Visual polish on top of main.css: one shared look for the home page, lectures, labs and exams
+import './styles/polish.css';
 
 // Report crashes anywhere on the site (see lib/monitoring.js — no account details are sent)
 installGlobalErrorHandlers();

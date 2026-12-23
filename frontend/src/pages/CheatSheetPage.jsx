@@ -25,8 +25,7 @@ export default function CheatSheetPage() {
           <h2>{moduleData.quickTable.title}</h2>
           <button
             type="button"
-            className="btn btn-sm"
-            style={{ background: 'rgba(255,255,255,0.2)', color: '#ffffff' }}
+            className="btn btn-outline btn-sm"
             onClick={() => setAppendixOpen(true)}
           >
             📖 Appendix (All {moduleData.shortLabel} Syntax)
@@ -62,8 +61,8 @@ export default function CheatSheetPage() {
         </div>
       </section>
 
-      <section className="slide-card" aria-labelledby="traps-heading">
-        <div className="slide-card-bar" style={{ background: '#8b0000' }}>
+      <section className="slide-card slide-card-danger" aria-labelledby="traps-heading">
+        <div className="slide-card-bar">
           <h2 id="traps-heading">
             ⚠ Common Exam &amp; Project Traps ({moduleData.shortLabel})
           </h2>
