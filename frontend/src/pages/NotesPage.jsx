@@ -287,7 +287,8 @@ export default function NotesPage() {
             visibleNotes.map((note) => (
               <article
                 key={note.id}
-                className={`card ${note.mastered ? 'note-item-done' : ''}`}
+                className={`card note-card module-theme ${note.mastered ? 'note-item-done' : ''}`}
+                data-module={note.moduleSlug}
               >
                 <div className="card-top">
                   <span className="badge">{note.moduleSlug.toUpperCase()}</span>

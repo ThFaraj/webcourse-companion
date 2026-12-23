@@ -169,3 +169,62 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
   border-radius:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
 .appendix-close-btn::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .appendix-close-btn:hover{background:#b91c1c;border-color:rgba(255,255,255,.45)}
+
+/* ---- The title band on every other titled card ---- */
+/* Module colours where the card belongs to a module, graphite everywhere else */
+.card:not(.module-card),.lecture-sidebar,.lab-workspace{--band:linear-gradient(105deg,var(--mod-banner-dark,#232327) 62%,var(--mod-banner-mid,#303036) 62.1% 81%,var(--mod-banner,#3f3f47) 81.1%)}
+.danger-zone.danger-zone{--band:linear-gradient(105deg,#3d0303 62%,#640707 62.1% 81%,#8b0000 81.1%)}
+
+/* A card opens with a heading, or with a row that holds one (.card-top) */
+.card:not(.module-card,.past-exam-card)>:is(h1,h2,h3):first-child:not(:only-child),
+.card:not(.module-card)>.card-top:is(:first-child,.form-card>*):has(h1,h2,h3),
+.note-card>h3,
+.modal-card>.section-stack>h2:first-child{
+  margin:-1.3rem -1.3rem .35rem!important;padding:.75rem 1.3rem;background:var(--band);color:#fff;
+  border-bottom:1.5px solid var(--gold);border-radius:13px 13px 0 0;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.card:not(.module-card,.past-exam-card)>:is(h1,h2,h3):first-child,
+.card:not(.module-card)>.card-top :is(h1,h2,h3),
+.note-card>h3,
+.modal-card>.section-stack>h2:first-child{font-size:1.24rem!important;font-weight:800;line-height:1.25;color:#fff}
+.card>.card-top:has(h1,h2,h3) .muted{color:rgba(255,255,255,.82)}
+.card>.card-top:has(h1,h2,h3) :is(.btn-outline,.btn-primary){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.card>.card-top:has(h1,h2,h3) :is(.btn-outline,.btn-primary):hover{background:rgba(255,255,255,.22)}
+.card>.card-top:has(h1,h2,h3) .badge{background:rgba(0,0,0,.32);color:#fff}
+.card>.card-top:has(h1,h2,h3) .badge-success{color:#86efac}
+.card>.card-top:has(h1,h2,h3) .badge-warning{color:#fde68a}
+.modal-card>.section-stack>h2:first-child{padding-right:3.2rem}
+.modal-close{z-index:1;color:#fff}
+.modal-close:is(:hover,:focus-visible){background:rgba(255,255,255,.18);color:#fff}
+
+/* Login: the title band goes above the Student / Admin tabs. Saved notes: above the module label */
+.form-card>.card-top:has(h1),.note-card>h3{order:-1}
+.note-card{border-color:var(--mod-edge)}
+.note-card.note-item-done{border-left-color:var(--success)}
+
+/* Message boxes (404, locked, crash) stay centred and plain */
+.card.card[style*='text-align: center']>h1:first-child{margin:0!important;padding:0;background:none;border:0;color:inherit;font-size:1.7rem!important;text-shadow:none}
+
+/* A card that is only a title row: the band fills it */
+.card:not(.module-card)>.card-top:only-child:has(h1,h2,h3){margin-bottom:-1.3rem!important;border-bottom:0;border-radius:13px}
+
+/* Gold past-paper card: same band, gold title, room for its patch */
+.past-exam-card>h2{order:-1;margin:-3.1rem -1.3rem .1rem!important;padding:1.5rem 1.3rem .72rem;background:var(--band);
+  border-bottom:1.5px solid var(--gold);border-radius:12px 12px 0 0;color:#e0bd4f;font-size:1.12rem!important;font-weight:750;line-height:1.25}
+.past-exam-card>.gold-patch{z-index:1}
+
+/* Lecture list beside a deck */
+.lecture-sidebar>strong{margin:-1rem -1rem .4rem;padding:.7rem 1rem!important;background:var(--band);color:#fff!important;
+  border-bottom:1.5px solid var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+
+/* Labs: the workspace toolbar is the title band */
+[data-module='nodejs'] .lab-workspace{--mod-banner-mid:#20238a}
+.lab-toolbar{background:var(--band);border-bottom:1.5px solid var(--gold);color:#fff}
+.lab-toolbar-title strong{font-size:1.12rem;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.lab-toolbar-sub{color:rgba(255,255,255,.82)}
+.lab-toolbar .lab-tool-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.lab-toolbar .lab-tool-btn:hover{background:rgba(255,255,255,.22)}
+[data-theme] .lab-toolbar .lab-tool-btn.is-on{background:#f4f4f5;border-color:#f4f4f5;color:#18181b}
+
+/* Admin forms: long menu options no longer widen the page on phones */
+.admin-row>.field,.field select,.home-module-select{min-width:0;max-width:100%}
+.admin-options{min-width:0}
