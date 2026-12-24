@@ -170,6 +170,19 @@ function cleanText(value, label, max) {
   return text;
 }
 
+// Where a note was written (optional): a page of a module, the part of it, and a readable label
+const NOTE_KINDS = ['slide', 'question', 'lab'];
+function cleanSource(source, moduleSlug) {
+  const { path, anchor, kind, label } = source;
+  if (
+    typeof path !== 'string' || !path.startsWith(`/modules/${moduleSlug}/`) || path.length > 200 ||
+    typeof anchor !== 'string' || !/^[A-Za-z0-9_:.-]{1,150}$/.test(anchor) || !NOTE_KINDS.includes(kind)
+  ) {
+    throw new ApiError(400, 'This note is not linked to a valid page.');
+  }
+  return { path, anchor, kind, label: cleanText(label, 'Note location', 300) };
+}
+
 // ---------- Route handlers ----------
 async function modulesRoute(parts, search) {
   const course = await loadCourse();
@@ -310,7 +323,7 @@ async function notesRoute(parts, method, body, search) {
   }
 
   if (parts.length === 0 && method === 'POST') {
-    const { title, content, moduleSlug = 'html5', mastered = false } = body || {};
+    const { title, content, moduleSlug = 'html5', mastered = false, source } = body || {};
     if (!title || !String(title).trim() || !content || !String(content).trim()) {
       throw new ApiError(400, 'Both title and content are required.');
     }
@@ -323,6 +336,7 @@ async function notesRoute(parts, method, body, search) {
       mastered: Boolean(mastered),
       createdAt: now,
       updatedAt: now,
+      ...(source ? { source: cleanSource(source, moduleSlug) } : {}),
     };
     const ref = doc(notes);
     await setDoc(ref, await seal(ref.id, note));
@@ -344,6 +358,7 @@ async function notesRoute(parts, method, body, search) {
       updates.moduleSlug = body.moduleSlug;
     }
     if (typeof body.mastered === 'boolean') updates.mastered = body.mastered;
+    if (typeof body.review === 'boolean') updates.review = body.review; // "Review before exam"
     updates.updatedAt = new Date().toISOString();
     const next = { ...current, ...updates };
     await setDoc(ref, await seal(id, next));

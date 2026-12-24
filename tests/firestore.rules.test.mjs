@@ -92,6 +92,14 @@ test('students without encryption save normal, validated documents', async () =>
   await assertSucceeds(setDoc(doc(db, 'users/plain/notes/n1'), legacyNote));
   await assertFails(setDoc(doc(db, 'users/plain/notes/n2'), { ...legacyNote, moduleSlug: 'python' }));
   await assertFails(setDoc(doc(db, 'users/plain/notes/n3'), { ...legacyNote, extra: true }));
+  // A note may remember where it was written, but only as a page of this site
+  const source = { path: '/modules/css3/lectures/css-l1', anchor: 'sec-2', kind: 'slide', label: 'Lecture 1 · Slide 7' };
+  await assertSucceeds(setDoc(doc(db, 'users/plain/notes/n4'), { ...legacyNote, source }));
+  await assertSucceeds(setDoc(doc(db, 'users/plain/notes/n4'), { ...legacyNote, source, review: true }));
+  await assertFails(setDoc(doc(db, 'users/plain/notes/n8'), { ...legacyNote, review: 'yes' }));
+  await assertFails(setDoc(doc(db, 'users/plain/notes/n5'), { ...legacyNote, source: { ...source, path: 'https://evil.example' } }));
+  await assertFails(setDoc(doc(db, 'users/plain/notes/n6'), { ...legacyNote, source: { ...source, kind: 'other' } }));
+  await assertFails(setDoc(doc(db, 'users/plain/notes/n7'), { ...legacyNote, source: { ...source, extra: 1 } }));
   await assertSucceeds(addDoc(collection(db, 'users/plain/examResults'), legacyResult));
   await assertFails(addDoc(collection(db, 'users/plain/examResults'), { ...legacyResult, score: 31 }));
   const progress = { studiedLectures: ['html-1'], completedLabs: [], passedQuizzes: [], bestExams: {}, labSteps: {}, pastExams: {}, updatedAt: now };

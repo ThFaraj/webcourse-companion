@@ -50,6 +50,8 @@ export default function ModuleQuizPage() {
         quizKey={quizKey}
         title={`${moduleData.shortLabel} Module Questions (${moduleData.moduleQuiz.length} Questions)`}
         questions={moduleData.moduleQuiz}
+        notePath={`/modules/${moduleData.slug}/quiz`}
+        noteLabel={`${moduleData.shortLabel} Module Questions`}
         onPass={onQuizPass}
       />
 

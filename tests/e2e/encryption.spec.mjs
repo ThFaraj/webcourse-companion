@@ -293,6 +293,68 @@ test('a question can be reported without an account', async ({ page }) => {
   expect(reports.documents.some((d) => d.fields.comment?.stringValue === 'e2e check')).toBe(true);
 });
 
+test('notes can be written beside slides, questions and labs', async ({ page, request }) => {
+  const address = `lina.${Date.now()}@example.com`;
+
+  // A guest is asked to log in, and comes back to the same place
+  await page.goto('/modules/css3/lectures/css-l1');
+  const guestSection = page.locator('#sec-0');
+  await guestSection.getByRole('button', { name: /^Add note/ }).click();
+  await expect(guestSection.getByRole('link', { name: 'Log in' })).toBeVisible();
+
+  await page.goto('/login');
+  await page.locator('.card-footer').getByRole('button', { name: 'Create Account' }).click();
+  await page.fill('#name', 'Lina Notes');
+  await page.fill('#email', address);
+  await page.fill('#password', password);
+  await page.getByRole('button', { name: 'Create Account', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Not now' }).click();
+  await expect(page.getByRole('heading', { name: 'Confirm your email' })).toBeVisible();
+  await confirmEmail(request, address);
+  await page.getByRole('button', { name: /confirmed my email/ }).click();
+  await waitUntilOpen(page);
+
+  const write = async (spot, text) => {
+    await spot.getByRole('button', { name: /^Add note/ }).click();
+    await spot.getByLabel('Your note', { exact: true }).fill(text);
+    await spot.getByRole('button', { name: 'Save note' }).click();
+    await expect(spot.getByText(text)).toBeVisible();
+  };
+  await page.goto('/modules/css3/lectures/css-l1');
+  await write(page.locator('#sec-2'), 'Slide note 11a');
+  await write(page.locator('.quiz-question').first(), 'Quiz note 22b');
+  await page.locator('#sec-2').getByRole('button', { name: /Review before exam/ }).click();
+  await page.goto('/modules/css3/quiz');
+  await write(page.locator('.quiz-question').first(), 'Module question note 33c');
+  await page.goto('/modules/javascript/labs/lab-js-l5');
+  await write(page.locator('#lab-notes'), 'Lab note 44d');
+
+  // My Notes shows all four with their place; search and the review filter narrow them down
+  await page.goto('/notes');
+  const cards = page.locator('.note-card');
+  await expect(cards).toHaveCount(4);
+  await page.fill('#search-notes', '44d');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first().locator('.note-source')).toContainText('Lab 5');
+  await page.fill('#search-notes', '');
+  await page.locator('.notes-tools').getByRole('button', { name: /Review before exam/ }).click();
+  await expect(cards).toHaveCount(1);
+
+  // Printing (Export PDF) shows only the study sheet
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.notes-print').getByText('Slide note 11a')).toBeVisible();
+  await expect(cards.first()).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(page.locator('.notes-print')).toHaveCount(0);
+
+  // The link goes back to the exact section
+  await cards.first().locator('.note-source').click();
+  await expect(page).toHaveURL(/css-l1#sec-2$/);
+  await expect(page.locator('#sec-2').getByText('Slide note 11a')).toBeInViewport();
+});
+
 test('every page has its own title', async ({ page }) => {
   // The Privacy Policy page is hidden for now (SHOW_PRIVACY_PAGE in src/config.js)
   await page.goto('/privacy');

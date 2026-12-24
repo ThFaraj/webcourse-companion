@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { InlineCode } from './RichSlideText';
 import ReportQuestion from './ReportQuestion';
+import AddNote from './AddNote';
 
-export default function QuizBox({ quizKey, title = 'Quick Self-Check Quiz', questions, onPass }) {
+export default function QuizBox({ quizKey, title = 'Quick Self-Check Quiz', questions, onPass, notePath, noteLabel }) {
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -46,7 +47,7 @@ export default function QuizBox({ quizKey, title = 'Quick Self-Check Quiz', ques
 
       <form onSubmit={handleSubmit} className="section-stack">
         {questions.map((q, qIndex) => (
-          <div key={q.id} className="quiz-question">
+          <div key={q.id} id={`q-${q.id}`} className="quiz-question">
             <p>
               {qIndex + 1}. <InlineCode text={q.question} />
             </p>
@@ -76,6 +77,15 @@ export default function QuizBox({ quizKey, title = 'Quick Self-Check Quiz', ques
 
             {submitted && <p className="quiz-feedback">Explanation: <InlineCode text={q.explanation} /></p>}
             {submitted && <ReportQuestion questionId={q.id} />}
+            {notePath && (
+              <AddNote
+                path={notePath}
+                anchor={`q-${q.id}`}
+                kind="question"
+                title={q.question}
+                label={`${noteLabel} · Question ${qIndex + 1}`}
+              />
+            )}
           </div>
         ))}
 

@@ -13,6 +13,8 @@ import {
   toggleStudiedLecture,
 } from '../utils/progressStorage';
 import { lecturesLabelWithSlides } from '../utils/moduleLabels';
+import { NotesProvider } from '../context/NotesContext';
+import { useScrollToHash } from '../utils/useScrollToHash';
 
 export default function ModuleLayout() {
   const { slug } = useParams();
@@ -47,6 +49,9 @@ export default function ModuleLayout() {
       cancelled = true;
     };
   }, [slug]);
+
+  // Links from My Notes open the exact section, question or lab step list
+  useScrollToHash(!loading && moduleData?.slug === slug);
 
   function handleToggleStudied(lectureId) {
     setStudiedIds(toggleStudiedLecture(lectureId));
@@ -161,17 +166,19 @@ export default function ModuleLayout() {
       </section>
 
       {/* Nested Sub-Pages Render Inside <Outlet /> */}
-      <Outlet
-        context={{
-          moduleData,
-          studiedIds,
-          completedLabIds,
-          passedQuizKeys,
-          onToggleStudied: handleToggleStudied,
-          onToggleLab: handleToggleLab,
-          onQuizPass: handleQuizPass,
-        }}
-      />
+      <NotesProvider moduleSlug={moduleData.slug}>
+        <Outlet
+          context={{
+            moduleData,
+            studiedIds,
+            completedLabIds,
+            passedQuizKeys,
+            onToggleStudied: handleToggleStudied,
+            onToggleLab: handleToggleLab,
+            onQuizPass: handleQuizPass,
+          }}
+        />
+      </NotesProvider>
 
       {/* 3-tone slide-style footer strip */}
       <div className="beamer-footer-strip" aria-hidden="true">

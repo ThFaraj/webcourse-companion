@@ -32,7 +32,7 @@ export default function AuthPage() {
   }, [location.state]);
   usePageTitle(isAdminTab ? 'Admin Login' : mode === 'register' ? 'Create Account' : 'Login');
   const fromPath = location.state?.from
-    ? `${location.state.from.pathname}${location.state.from.search || ''}`
+    ? `${location.state.from.pathname}${location.state.from.search || ''}${location.state.from.hash || ''}`
     : '';
 
   function switchAudience(next) {

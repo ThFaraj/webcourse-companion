@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RichSlideText from '../RichSlideText';
 import CodeBlock from '../CodeBlock';
+import AddNote from '../AddNote';
 import { getLabSteps, setLabSteps } from '../../utils/progressStorage';
 
 // The checklist is saved with the rest of the progress (this browser + the account, encrypted)
@@ -110,6 +111,17 @@ export default function StoryPanel({
             </ol>
           </section>
         )}
+
+        <section id="lab-notes" className="lab-notes" aria-labelledby={`notes-${lab.id}`}>
+          <h3 id={`notes-${lab.id}`}>Your notes</h3>
+          <AddNote
+            path={`/modules/${moduleData.slug}/labs/${lab.id}`}
+            anchor="lab-notes"
+            kind="lab"
+            title={`${lab.number}: ${lab.title}`}
+            label={`${lab.number}: ${lab.title}`}
+          />
+        </section>
 
         {linkedLecture && (
           <p className="lab-lecture-link">

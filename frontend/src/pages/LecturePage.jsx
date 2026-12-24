@@ -7,6 +7,7 @@ import { Link, useOutletContext, useParams } from 'react-router-dom';
 import CodeBlock from '../components/CodeBlock';
 import RichSlideText, { InlineCode } from '../components/RichSlideText';
 import QuizBox from '../components/QuizBox';
+import AddNote from '../components/AddNote';
 import AppendixDrawer from '../components/AppendixDrawer';
 import { sectionConcepts } from '../utils/appendix';
 import { usePageTitle } from '../utils/usePageTitle';
@@ -56,6 +57,7 @@ export default function LecturePage() {
 
   const isStudied = studiedIds.includes(lecture.id);
   const quizKey = `lec:${lecture.id}`;
+  const lecturePath = `/modules/${moduleData.slug}/lectures/${lecture.id}`;
   const isLectureQuizPassed = passedQuizKeys.includes(quizKey);
 
   const sectionLinks = [
@@ -205,6 +207,15 @@ export default function LecturePage() {
                   )}
                 </div>
               )}
+
+              <AddNote
+                key={`${lecture.id}-${idx}`}
+                path={lecturePath}
+                anchor={`sec-${idx}`}
+                kind="slide"
+                title={sec.heading}
+                label={`${lecture.number}: ${lecture.title}${sec.slideRef ? ` · ${sec.slideRef}` : ''}`}
+              />
             </div>
           </article>
         ))}
@@ -236,6 +247,14 @@ export default function LecturePage() {
                 </li>
               ))}
             </ul>
+            <AddNote
+              key={`${lecture.id}-summary`}
+              path={lecturePath}
+              anchor="lecture-summary"
+              kind="slide"
+              title={`${lecture.number} summary`}
+              label={`${lecture.number}: ${lecture.title} · Summary`}
+            />
           </div>
         </section>
 
@@ -245,6 +264,8 @@ export default function LecturePage() {
             quizKey={quizKey}
             title={`End of ${lecture.number} — Lecture Check Quiz (${lecture.quiz.length} Questions)`}
             questions={lecture.quiz}
+            notePath={lecturePath}
+            noteLabel={`${lecture.number}: ${lecture.title} · Lecture quiz`}
             onPass={(key) => {
               onQuizPass(key);
               if (!isStudied) onToggleStudied(lecture.id);

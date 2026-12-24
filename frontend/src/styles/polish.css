@@ -230,3 +230,40 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
 /* Admin forms: long menu options no longer widen the page on phones */
 .admin-row>.field,.field select,.home-module-select{min-width:0;max-width:100%}
 .admin-options{min-width:0}
+
+/* ---- Notes beside slides, questions and labs ---- */
+.add-note{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:.35rem}
+.add-note-btn,.add-note-list button{padding:.28rem .7rem;border:1px solid var(--border);border-radius:99px;background:transparent;color:var(--text-muted);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.add-note-btn:is(:hover,:focus-visible),.add-note-list button:is(:hover,:focus-visible){border-color:var(--mod-accent);color:var(--mod-accent)}
+.add-note-list{width:100%;margin:0;padding:0;list-style:none;display:grid;gap:.5rem}
+.add-note-list li{padding:.6rem .8rem;border:1px solid var(--mod-edge);border-radius:10px;background:color-mix(in srgb,var(--mod-accent) 7%,var(--surface))}
+.add-note-list p,.note-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.add-note-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.add-note-panel{width:100%}
+.add-note-panel label{display:block;margin-bottom:.3rem;font-size:.88rem;font-weight:600}
+.add-note-panel textarea{width:100%;padding:.55rem .75rem;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;resize:vertical}
+.add-note-login,.add-note-error{margin:0;font-size:.88rem}
+.add-note-error{color:var(--danger)}
+.lab-notes h3{margin:0 0 .2rem}
+.note-source{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .9rem;padding:.55rem .8rem;border:1px solid var(--mod-edge);border-radius:10px;color:var(--text);font-size:.86rem;text-decoration:none}
+.note-source:hover{border-color:var(--mod-accent)}
+.note-source-go{color:var(--mod-accent);font-weight:600;white-space:nowrap}
+/* The spot a "Go there" link opened, for a moment */
+.is-note-target{outline:2px solid var(--gold);outline-offset:4px;border-radius:12px}
+
+/* My Notes: search, filters and the PDF study sheet */
+.notes-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem}
+.notes-tools .field{min-width:180px}
+.notes-tools .notes-search{flex:1 1 240px}
+.notes-print{display:none}
+@media print{
+  body:has(.notes-print){background:#fff!important}
+  body:has(.notes-print) :is(.skip-link,.site-header,.site-footer,footer),.section-stack:has(>.notes-print)>:not(.notes-print){display:none!important}
+  .notes-print{display:block;color:#000;font-size:11pt;line-height:1.45}
+  .notes-print h1{margin:0;color:#000;font-size:18pt}
+  .notes-print h2{margin:16pt 0 6pt;padding-bottom:3pt;border-bottom:1.5pt solid #a87d12;color:#000;font-size:14pt;break-after:avoid}
+  .notes-print h3{margin:0;color:#000;font-size:11.5pt}
+  .notes-print article{margin-bottom:10pt;break-inside:avoid}
+  .notes-print p{margin:2pt 0;color:#000}
+  .notes-print .notes-print-source{color:#555;font-size:9.5pt}
+}

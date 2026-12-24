@@ -91,13 +91,26 @@ service cloud.firestore {
     }
 
     // ----- plain (not encrypted) documents, for students who leave encryption off -----
+    // Where a note was written (optional): the page, the part of it, and a readable label
+    function validNoteSource(source) {
+      return source is map
+        && source.keys().hasOnly(['path', 'anchor', 'kind', 'label'])
+        && source.keys().hasAll(['path', 'anchor', 'kind', 'label'])
+        && text(source.path, 1, 200) && source.path.matches('^/modules/[A-Za-z0-9/_-]+$')
+        && text(source.anchor, 1, 150)
+        && source.kind in ['slide', 'question', 'lab']
+        && text(source.label, 1, 300);
+    }
+
     function validNote(data) {
-      return data.keys().hasOnly(['title', 'content', 'moduleSlug', 'mastered', 'createdAt', 'updatedAt'])
+      return data.keys().hasOnly(['title', 'content', 'moduleSlug', 'mastered', 'createdAt', 'updatedAt', 'source', 'review'])
         && data.keys().hasAll(['title', 'content', 'moduleSlug', 'mastered', 'createdAt', 'updatedAt'])
         && text(data.title, 1, 200)
         && text(data.content, 1, 10000)
         && validModule(data.moduleSlug)
         && data.mastered is bool
+        && (!('source' in data) || validNoteSource(data.source))
+        && (!('review' in data) || data.review is bool)
         && text(data.createdAt, 10, 40)
         && text(data.updatedAt, 10, 40);
     }

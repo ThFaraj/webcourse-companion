@@ -6,7 +6,8 @@
 // - Authenticated GET / POST / PUT / DELETE requests with JWT Bearer header
 
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { flushSync } from 'react-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { apiRequest } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { usePageTitle } from '../utils/usePageTitle';
@@ -33,6 +34,8 @@ export default function NotesPage() {
   const [loading, setLoading] = useState(true);
   const [apiError, setApiError] = useState('');
   const [filterModule, setFilterModule] = useState('all');
+  const [searchText, setSearchText] = useState('');
+  const [reviewOnly, setReviewOnly] = useState(false);
 
   // Controlled form state (one object for all inputs — React Lecture 6)
   const [form, setForm] = useState({
@@ -65,6 +68,20 @@ export default function NotesPage() {
       cancelled = true;
     };
   }, [token]);
+
+  // The study sheet is only on the page while printing. flushSync puts it there before the
+  // browser takes its picture of the page (this covers the button and Ctrl/Cmd + P).
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const start = () => flushSync(() => setPrinting(true));
+    const stop = () => setPrinting(false);
+    window.addEventListener('beforeprint', start);
+    window.addEventListener('afterprint', stop);
+    return () => {
+      window.removeEventListener('beforeprint', start);
+      window.removeEventListener('afterprint', stop);
+    };
+  }, []);
 
   // Generic change handler for all controlled inputs (React Lecture 6)
   function handleChange(e) {
@@ -127,13 +144,13 @@ export default function NotesPage() {
     }
   }
 
-  // Toggle "mastered" status via PUT
-  async function handleToggleMastered(note) {
+  // Toggle "mastered" or "review before exam" via PUT
+  async function handleToggle(note, field) {
     try {
       const updated = await apiRequest(`/notes/${note.id}`, {
         method: 'PUT',
         token,
-        body: { mastered: !note.mastered },
+        body: { [field]: !note[field] },
       });
       setNotes((prev) => prev.map((n) => (n.id === note.id ? updated : n)));
     } catch (err) {
@@ -172,8 +189,14 @@ export default function NotesPage() {
   }
 
   // Derived values calculated from notes state (React Lecture 4)
-  const visibleNotes =
-    filterModule === 'all' ? notes : notes.filter((n) => n.moduleSlug === filterModule);
+  const term = searchText.trim().toLowerCase();
+  const visibleNotes = notes.filter(
+    (n) =>
+      (filterModule === 'all' || n.moduleSlug === filterModule) &&
+      (!reviewOnly || n.review) &&
+      (!term || [n.title, n.content, n.source?.label].some((t) => (t || '').toLowerCase().includes(term)))
+  );
+  const reviewCount = notes.filter((n) => n.review).length;
   const masteredCount = notes.filter((n) => n.mastered).length;
 
   return (
@@ -182,11 +205,26 @@ export default function NotesPage() {
         <div>
           <h1 style={{ margin: 0 }}>{user.name}&rsquo;s Study Notes</h1>
           <p className="muted" style={{ margin: '0.25rem 0 0' }}>
-            {notes.length} total notes · {masteredCount} mastered
+            {notes.length} total notes · {masteredCount} mastered · {reviewCount} to review
           </p>
         </div>
 
-        <div className="field" style={{ minWidth: '180px' }}>
+      </div>
+
+      {/* Search, filters and export. Export prints exactly the notes that are showing. */}
+      <div className="notes-tools">
+        <div className="field notes-search">
+          <label htmlFor="search-notes">Search notes</label>
+          <input
+            id="search-notes"
+            type="search"
+            placeholder="Any word, lecture or lab"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+          />
+        </div>
+
+        <div className="field">
           <label htmlFor="filter-module">Filter by module</label>
           <select
             id="filter-module"
@@ -201,6 +239,24 @@ export default function NotesPage() {
             ))}
           </select>
         </div>
+
+        <button
+          type="button"
+          className={`btn ${reviewOnly ? 'btn-primary' : 'btn-outline'}`}
+          aria-pressed={reviewOnly}
+          onClick={() => setReviewOnly((on) => !on)}
+        >
+          ★ Review before exam ({reviewCount})
+        </button>
+        <button
+          type="button"
+          className="btn btn-outline"
+          onClick={() => window.print()}
+          disabled={visibleNotes.length === 0}
+          title="Opens the print window: choose “Save as PDF”"
+        >
+          Export PDF
+        </button>
       </div>
 
       {apiError && <div className="alert alert-error">{apiError}</div>}
@@ -278,7 +334,8 @@ export default function NotesPage() {
           {!loading && visibleNotes.length === 0 && (
             <div className="card">
               <p className="muted">
-                No study notes yet in this filter. Use the form to save your first takeaway!
+                No study notes yet in this filter. Use the form, or the “Add note” button next to any
+                slide section, quiz question or lab.
               </p>
             </div>
           )}
@@ -292,20 +349,39 @@ export default function NotesPage() {
               >
                 <div className="card-top">
                   <span className="badge">{note.moduleSlug.toUpperCase()}</span>
+                  {note.review && <span className="badge badge-warning">★ Review before exam</span>}
                   {note.mastered && <span className="badge badge-success">Mastered</span>}
                 </div>
 
                 <h3>{note.title}</h3>
-                <p className="muted">{note.content}</p>
+                <p className="muted note-text">{note.content}</p>
+                {note.source && (
+                  <Link to={`${note.source.path}#${encodeURIComponent(note.source.anchor)}`} className="note-source">
+                    <span>
+                      <strong>Written in:</strong> {note.source.label}
+                    </span>
+                    <span className="note-source-go">Go there →</span>
+                  </Link>
+                )}
 
                 <div className="card-footer">
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
-                    onClick={() => handleToggleMastered(note)}
-                  >
-                    {note.mastered ? 'Mark Unread' : 'Mark Mastered'}
-                  </button>
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => handleToggle(note, 'mastered')}
+                    >
+                      {note.mastered ? 'Mark Unread' : 'Mark Mastered'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      aria-pressed={Boolean(note.review)}
+                      onClick={() => handleToggle(note, 'review')}
+                    >
+                      {note.review ? '★ Remove from review' : '☆ Review before exam'}
+                    </button>
+                  </div>
 
                   <div style={{ display: 'flex', gap: '0.45rem' }}>
                     <button
@@ -328,6 +404,37 @@ export default function NotesPage() {
             ))}
         </section>
       </div>
+
+      {/* The study sheet: hidden on screen, the only thing shown when printing / saving as PDF */}
+      {printing && (
+        <section className="notes-print">
+          <h1>WebCourse Companion study notes</h1>
+          <p>
+            {user.name} · {new Date().toLocaleDateString()} · {visibleNotes.length}{' '}
+            {visibleNotes.length === 1 ? 'note' : 'notes'}
+            {reviewOnly ? ' to review before the exam' : ''}
+          </p>
+          {MODULE_OPTIONS.map((opt) => {
+            const group = visibleNotes.filter((n) => n.moduleSlug === opt.value);
+            if (group.length === 0) return null;
+            return (
+              <div key={opt.value}>
+                <h2>{opt.label}</h2>
+                {group.map((note) => (
+                  <article key={note.id}>
+                    <h3>
+                      {note.review ? '★ ' : ''}
+                      {note.title}
+                    </h3>
+                    {note.source && <p className="notes-print-source">{note.source.label}</p>}
+                    <p className="note-text">{note.content}</p>
+                  </article>
+                ))}
+              </div>
+            );
+          })}
+        </section>
+      )}
     </div>
   );
 }
