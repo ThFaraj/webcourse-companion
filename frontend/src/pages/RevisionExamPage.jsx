@@ -10,6 +10,7 @@ import RichSlideText, { InlineCode } from '../components/RichSlideText';
 import { saveLocalExam } from '../utils/progressStorage';
 import SolutionsBar from '../components/SolutionsBar';
 import ReportQuestion from '../components/ReportQuestion';
+import ReportIssueLink from '../components/ReportIssueLink';
 import { usePageTitle } from '../utils/usePageTitle';
 
 export default function RevisionExamPage() {
@@ -219,8 +220,15 @@ export default function RevisionExamPage() {
             <article key={q.id} className="card">
               <div className="card-top">
                 <span className="badge">{q.moduleLabel}</span>
-                <span className="muted">
+                <span className="muted question-tools">
                   Question {qIndex + 1} of {moduleQuestions.length}
+                  <ReportIssueLink
+                    look="icon"
+                    path="/revision/exam"
+                    title={`${exam.title}, Question ${qIndex + 1}`}
+                    label={q.moduleLabel}
+                    question={q.question}
+                  />
                 </span>
               </div>
               <p style={{ fontWeight: 600 }}>

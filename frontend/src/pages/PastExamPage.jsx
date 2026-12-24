@@ -10,6 +10,7 @@ import CodeBlock, { highlightLine } from '../components/CodeBlock';
 import { InlineCode } from '../components/RichSlideText';
 import SolutionsBar from '../components/SolutionsBar';
 import ReportQuestion from '../components/ReportQuestion';
+import ReportIssueLink from '../components/ReportIssueLink';
 import { getPastExamBest, savePastExamBest } from '../utils/progressStorage';
 import { usePageTitle } from '../utils/usePageTitle';
 
@@ -216,7 +217,16 @@ export default function PastExamPage() {
           <article key={q.id} className="card">
             <div className="card-top">
               <span className="badge">{q.topic}</span>
-              <span className="muted">Q{q.number}</span>
+              <span className="muted question-tools">
+                Q{q.number}
+                <ReportIssueLink
+                  look="icon"
+                  path={`/revision/past/${examId}`}
+                  title={`${paper.title}, Q${q.number}`}
+                  label={q.topic}
+                  question={q.question}
+                />
+              </span>
             </div>
             <p style={{ fontWeight: 600 }}>
               Q{q.number}. <InlineCode text={q.question} />
@@ -270,7 +280,16 @@ export default function PastExamPage() {
           <article key={q.id} className="card">
             <div className="card-top">
               <span className="badge">{q.topic}</span>
-              <span className="muted">Q{q.number}</span>
+              <span className="muted question-tools">
+                Q{q.number}
+                <ReportIssueLink
+                  look="icon"
+                  path={`/revision/past/${examId}`}
+                  title={`${paper.title}, Q${q.number}`}
+                  label={q.topic}
+                  question={q.statement}
+                />
+              </span>
             </div>
             <p style={{ fontWeight: 600 }}>
               Q{q.number}. <InlineCode text={q.statement} />
@@ -314,7 +333,15 @@ export default function PastExamPage() {
           <section key={part.title} className="card section-stack">
             <div className="card-top">
               <h3 style={{ margin: 0 }}>{part.title}</h3>
-              <span className="badge">{part.points} points</span>
+              <span className="question-tools">
+                <span className="badge">{part.points} points</span>
+                <ReportIssueLink
+                  look="icon"
+                  path={`/revision/past/${examId}`}
+                  title={`${paper.title}, ${part.title}`}
+                  label={code.title}
+                />
+              </span>
             </div>
             {part.summary && <p className="muted" style={{ margin: 0 }}>{part.summary}</p>}
             <ul className="bullet-list">

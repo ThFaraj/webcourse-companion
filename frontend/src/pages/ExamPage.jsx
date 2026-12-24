@@ -9,6 +9,7 @@ import { saveLocalExam } from '../utils/progressStorage';
 import { InlineCode } from '../components/RichSlideText';
 import SolutionsBar from '../components/SolutionsBar';
 import ReportQuestion from '../components/ReportQuestion';
+import ReportIssueLink from '../components/ReportIssueLink';
 import { usePageTitle } from '../utils/usePageTitle';
 
 const EXAM_NAMES = {
@@ -251,8 +252,15 @@ export default function ExamPage({ examType = 'final' }) {
             <article key={q.id} className="card">
               <div className="card-top">
                 <span className="badge">{q.moduleLabel}</span>
-                <span className="muted">
+                <span className="muted question-tools">
                   Question {globalNumber} of {questions.length}
+                  <ReportIssueLink
+                    look="icon"
+                    path="/revision/final"
+                    title={`${exam.title}, Question ${globalNumber}`}
+                    label={q.moduleLabel}
+                    question={q.question}
+                  />
                 </span>
               </div>
 

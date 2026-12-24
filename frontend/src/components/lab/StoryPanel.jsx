@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import RichSlideText from '../RichSlideText';
 import CodeBlock from '../CodeBlock';
 import AddNote from '../AddNote';
+import ReportIssueLink from '../ReportIssueLink';
 import { getLabSteps, setLabSteps } from '../../utils/progressStorage';
 
 // The checklist is saved with the rest of the progress (this browser + the account, encrypted)
@@ -113,14 +114,23 @@ export default function StoryPanel({
         )}
 
         <section id="lab-notes" className="lab-notes" aria-labelledby={`notes-${lab.id}`}>
-          <h3 id={`notes-${lab.id}`}>Your notes</h3>
-          <AddNote
-            path={`/modules/${moduleData.slug}/labs/${lab.id}`}
-            anchor="lab-notes"
-            kind="lab"
-            title={`${lab.number}: ${lab.title}`}
-            label={`${lab.number}: ${lab.title}`}
-          />
+          <h3 id={`notes-${lab.id}`}>Notes &amp; issues</h3>
+          <div className="lab-notes-tools">
+            <AddNote
+              path={`/modules/${moduleData.slug}/labs/${lab.id}`}
+              anchor="lab-notes"
+              kind="lab"
+              title={`${lab.number}: ${lab.title}`}
+              label={`${lab.number}: ${lab.title}`}
+            />
+            <ReportIssueLink
+              look="button"
+              path={`/modules/${moduleData.slug}/labs/${lab.id}`}
+              anchor="lab-notes"
+              title={`${lab.number}: ${lab.title}`}
+              label={`${moduleData.title} labs`}
+            />
+          </div>
         </section>
 
         {linkedLecture && (

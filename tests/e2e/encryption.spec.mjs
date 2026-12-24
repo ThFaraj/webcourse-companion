@@ -334,6 +334,8 @@ test('notes can be written beside slides, questions and labs', async ({ page, re
   await write(page.locator('.quiz-question').first(), 'Module question note 33c');
   await page.goto('/modules/javascript/labs/lab-js-l5');
   await write(page.locator('#lab-notes'), 'Lab note 44d');
+  const labMail = await page.locator('#lab-notes').getByRole('link', { name: /^Report an issue/ }).getAttribute('href');
+  expect(new URL(labMail).searchParams.get('body')).toContain('/modules/javascript/labs/lab-js-l5#lab-notes');
 
   // My Notes shows all four with their place; search and the review filter narrow them down
   await page.goto('/notes');
@@ -366,6 +368,11 @@ test('every page has its own title', async ({ page }) => {
   await page.goto('/privacy');
   await expect(page).toHaveTitle('Page not found · WebCourse Companion');
   await expect(page.getByRole('link', { name: 'Privacy Policy' })).toHaveCount(0);
+  // Every exam question can be reported by email before it is answered
+  await page.goto('/revision/final');
+  const examMail = page.getByRole('link', { name: /^Report an issue: .*Question 2$/ });
+  expect(new URL(await examMail.getAttribute('href')).searchParams.get('body')).toContain('/revision/final');
+
   await page.goto('/revision');
   await expect(page).toHaveTitle('Exams · WebCourse Companion');
   await page.goto('/modules/react/labs');

@@ -75,7 +75,8 @@ export default function AddNote({ path, anchor, kind, title, label, hanging = fa
               type="button"
               className="note-hang-btn"
               aria-label={`Add note: ${plain(title)}`}
-              title="Add a note"
+              data-tip="Add a note"
+              data-caption="Note"
               onClick={() => (open ? document.getElementById(fieldId)?.focus() : setOpen(true))}
             >
               <NotepadIcon cord />
