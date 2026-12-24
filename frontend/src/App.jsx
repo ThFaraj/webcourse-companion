@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import AccountGate from './components/AccountGate';
 import ErrorBoundary from './components/ErrorBoundary';
+import ReportIssueLink from './components/ReportIssueLink';
 import { useAuth } from './context/AuthContext';
 import { countVisit } from './lib/monitoring';
 import { usePageTitle } from './utils/usePageTitle';
@@ -162,6 +163,7 @@ export default function App() {
               </>
             )}
           </div>
+          <ReportIssueLink look="footer" path={pathname} />
         </div>
       </footer>
     </div>

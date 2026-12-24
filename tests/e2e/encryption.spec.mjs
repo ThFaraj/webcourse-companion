@@ -296,12 +296,13 @@ test('a question can be reported without an account', async ({ page }) => {
 test('notes can be written beside slides, questions and labs', async ({ page, request }) => {
   const address = `lina.${Date.now()}@example.com`;
 
-  // Beside each section: the notepad, and an email to the site owner that says where the issue is
+  // The footer of every page has an email to the site owner that says which page it is about
   await page.goto('/modules/css3/lectures/css-l1');
   const guestSection = page.locator('#sec-0');
-  const mail = new URL(await guestSection.getByRole('link', { name: /^Report an issue/ }).getAttribute('href'));
+  const mail = new URL(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'));
   expect(mail.protocol).toBe('mailto:');
-  expect(mail.searchParams.get('body')).toContain('/modules/css3/lectures/css-l1#sec-0');
+  expect(mail.searchParams.get('body')).toContain('/modules/css3/lectures/css-l1');
+  await expect(guestSection.getByRole('link', { name: /^Report an issue/ })).toHaveCount(0);
 
   // A guest who adds a note is asked to log in
   await guestSection.getByRole('button', { name: /^Add note/ }).click();

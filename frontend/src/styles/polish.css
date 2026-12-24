@@ -275,7 +275,7 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
 .add-note-hanging:not(:has(>:nth-child(2))){display:contents}
 .slide-insight .add-note-hanging{margin-bottom:.7rem}
 .note-hang{position:absolute;top:0;bottom:0;right:calc(100% - 3px);width:54px;padding:3.6rem 0 .6rem;pointer-events:none}
-.note-hang-tools{position:sticky;top:6rem;display:grid;justify-items:center;gap:2.4rem}
+.note-hang-tools{position:sticky;top:6rem;display:grid}
 .note-hang-btn{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
 .note-hang-btn .notepad-icon{display:block;width:100%;height:auto;transform:rotate(-5deg);transform-origin:95% 8%;transition:transform .35s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .note-hang-btn:is(:hover,:focus-visible) .notepad-icon{transform:rotate(3deg) scale(1.08)}
@@ -290,13 +290,12 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
 /* Below this width the page has no empty margin, so leave a slim one for the notepads */
 @media(max-width:1290px){.lecture-shell>.section-stack{padding-left:2.4rem}}
 @media(max-width:700px){.lecture-shell>.section-stack{padding-left:1.35rem}.note-hang{width:40px;padding-top:4.2rem}.note-hang-tools{top:10rem}}
-.note-hang-report{display:block;width:100%;position:relative;padding:.45rem 19% .6rem;pointer-events:auto;text-decoration:none}
-.note-hang-report svg{display:block;width:100%;height:auto;transition:transform .25s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
-.note-hang-report:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.12)}
-.note-hang-report:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-@media(prefers-reduced-motion:reduce){.note-hang-btn:is(:hover,:focus-visible) .notepad-icon{transform:rotate(-5deg)}.note-hang-report:is(:hover,:focus-visible) svg{transform:none}}
+@media(prefers-reduced-motion:reduce){.note-hang-btn:is(:hover,:focus-visible) .notepad-icon{transform:rotate(-5deg)}}
 
-/* The same envelope in labs (with words, next to "Add note") and beside each exam question's number */
+/* "Report an issue": an envelope with words in the footer and in labs, alone beside an exam question's number */
+.report-issue-footer{display:inline-flex;align-items:center;gap:.45rem;margin-top:.75rem;padding:.4rem .95rem;border:1px solid var(--border);border-radius:99px;color:var(--text);font-weight:600;text-decoration:none}
+.report-issue-footer:is(:hover,:focus-visible){border-color:#d4af37}
+.report-issue-footer svg{width:27px;height:23px}
 .lab-notes-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.5rem}
 .lab-notes-tools .add-note{margin:0}
 .lab-notes-tools .add-note:has(.add-note-list,.add-note-panel,.add-note-login){flex:1 0 100%}
@@ -310,14 +309,18 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.report-issue-icon:is(:hover,:focus-visible) svg{transform:none}}
 
 /* The icons' names: a label that appears at once on hover or keyboard focus (the browser's own title
-   takes about a second), and a small caption under the hanging ones on touch screens, which have no hover */
+   takes about a second), and a small caption under the hanging notepad on touch screens, which have no hover */
 .note-hang{z-index:5}
-[data-tip]::after{content:attr(data-tip);position:absolute;z-index:6;top:50%;left:calc(100% + 8px);translate:0 -50%;padding:.35rem .7rem;border:1px solid #d4af37;border-radius:8px;
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:6;top:50%;right:calc(100% + 8px);translate:0 -50%;padding:.35rem .7rem;border:1px solid #d4af37;border-radius:8px;
   background:#1c1c20;color:#fff;font-size:.85rem;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;visibility:hidden}
 [data-tip]:focus-visible::after{visibility:visible}
 @media(hover:hover){[data-tip]:hover::after{visibility:visible}}
-.report-issue-icon[data-tip]::after{left:auto;right:calc(100% + 6px)}
+/* Beside the slides the label stays in the page margin, never over the lesson: to the left of the icon,
+   on two lines when the margin is tighter, and under the icon when there is no room on the left */
+@media(max-width:1519px){.note-hang [data-tip]::after{width:max-content;max-width:5.4rem;padding-inline:.5rem;white-space:normal;text-align:center}}
+@media(max-width:1419px){.note-hang [data-tip]::after{top:calc(100% + 1px);right:auto;left:50%;translate:-50% 0;width:50px;padding:.2rem 0;font-size:.68rem;line-height:1.15}}
+/* On exam questions it sits above the envelope, clear of the question */
+.report-issue-icon[data-tip]::after{top:auto;bottom:calc(100% + 2px);right:0;translate:none}
 @media(hover:none){
   [data-caption]::before{content:attr(data-caption);position:absolute;top:100%;left:50%;translate:-50% 0;color:var(--text-muted);font-size:.62rem;font-weight:600;line-height:1.2}
-  .note-hang-report[data-caption]::before{top:calc(100% - .5rem)}
 }
