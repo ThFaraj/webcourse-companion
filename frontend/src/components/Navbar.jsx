@@ -28,7 +28,7 @@ export default function Navbar() {
           <ul className="nav-links">
             <li>
               <NavLink to="/" end className={navClass}>
-                Modules
+                Home
               </NavLink>
             </li>
             <li>

@@ -78,7 +78,7 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
   color:#fff;font-size:1.12rem!important;font-weight:750;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .home-card-grid .module-card.module-card>h3{min-height:calc(2.8rem + 1.44rem)}
 /* Home titles lean with the band's stripes: a 105deg gradient draws its edges 15deg off vertical */
-.band-title{font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:.01em;line-height:1.1;transform:skewX(-15deg);transform-origin:left center}
+.band-title{font-family:'Chakra Petch',system-ui,sans-serif;font-size:2.05rem;font-weight:700;letter-spacing:.01em;line-height:1.1;transform:skewX(-15deg);transform-origin:left center}
 .module-card>.card-top .badge:not(.badge-success,.badge-warning){background:color-mix(in srgb,var(--mod-accent) 13%,transparent);color:var(--mod-accent);font-weight:600}
 .card-highlights{gap:.45rem}
 .card-highlights li::marker{color:var(--mod-accent)}
