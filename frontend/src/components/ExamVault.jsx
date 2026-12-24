@@ -1,4 +1,4 @@
-// src/components/ExamVault.jsx — The Easter egg on the Revision & Exams page
+// src/components/ExamVault.jsx — The Easter egg on the Exams page
 //
 // A tiny, faint "{ }" button sits in the bottom-left corner of the page. Clicking it opens a pop-up
 // with a small pixel-art riddle game (PixelVault.jsx). The word spoken at the game's door is tried

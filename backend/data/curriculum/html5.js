@@ -1,11 +1,11 @@
-// backend/data/curriculum/html5.js — Complete Full-Slide HTML5 Module (All 3 Decks / 95 Slides + 3 Dedicated Labs)
+// backend/data/curriculum/html5.js — Complete Full-Slide HTML5 Module (All 3 Lectures / 95 Slides + 3 Dedicated Labs)
 
 module.exports = {
   slug: 'html5',
-  title: 'HTML5 Foundations, Media & Forms',
+  title: 'HTML5',
   shortLabel: 'HTML5',
   accent: '#004475',
-  lecturesLabel: 'Lectures 1–3 (All 3 Decks · 95 Slides)',
+  lecturesLabel: 'Lectures 1–3 · 95 Slides',
   summary:
     'Master every slide of HTML5: browser-server HTTP lifecycle, standards-mode skeletons, semantic landmarks, accessible lists, responsive media, relational tables, and native client-side form validation.',
   // Short bullet points shown on the home-page module card
@@ -1000,8 +1000,8 @@ input:valid {
   // CHEAT SHEET, EXAM TRAPS & MODULE QUIZ
   // ===========================================================================
   quickTable: {
-    title: 'Complete HTML5 Reference Matrix (All 3 Decks · 95 Slides)',
-    columns: ['Element / Attribute', 'Deck & Slide', 'Engineering Rule & Purpose'],
+    title: 'Complete HTML5 Reference Matrix (Lectures 1–3 · 95 Slides)',
+    columns: ['Element / Attribute', 'Lecture & Slide', 'Engineering Rule & Purpose'],
     rows: [
       ['`<!DOCTYPE html>`', 'L1 · Slides 10–11', 'Line 1 switch that enables predictable **standards mode** *(prevents quirks mode)*'],
       ['`<head>` vs `<body>`', 'L1 · Slide 12', '`<head>` holds metadata, `<title>`, and CSS links; `<body>` holds visible/interactive UI'],

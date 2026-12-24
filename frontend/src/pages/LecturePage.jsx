@@ -1,4 +1,4 @@
-// src/pages/LecturePage.jsx — Full-Slide Lecture Study View + Right Sticky Slide Decks & Appendix Rail
+// src/pages/LecturePage.jsx — Full-Slide Lecture Study View + Right Sticky Lecture List & Appendix Rail
 // Renders EVERY content slide section (with SlideRef badge, comparison tables, code, callouts, summary & quiz),
 // while dedicated practical labs live cleanly in the separate "Labs" tab!
 
@@ -78,7 +78,7 @@ export default function LecturePage() {
               {lecture.number}: {lecture.title}
             </h2>
             <span style={{ fontSize: '0.82rem', opacity: 0.92 }}>
-              Deck {currentIndex + 1} of {moduleData.lectures.length} · {lecture.sections.length}{' '}
+              Lecture {currentIndex + 1} of {moduleData.lectures.length} · {lecture.sections.length}{' '}
               Slide Sections
             </span>
           </div>
@@ -263,7 +263,7 @@ export default function LecturePage() {
                 ← {prevLecture.number}: {prevLecture.title}
               </Link>
             ) : (
-              <span className="muted">First deck in {moduleData.shortLabel}</span>
+              <span className="muted">First lecture in {moduleData.shortLabel}</span>
             )}
 
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -289,7 +289,7 @@ export default function LecturePage() {
                   className="btn btn-sm"
                   style={{ background: 'var(--mod-banner)', color: '#ffffff' }}
                 >
-                  Finished Decks — Open {moduleData.shortLabel} Labs →
+                  Finished Lectures — Open {moduleData.shortLabel} Labs →
                 </Link>
               )}
             </div>
@@ -297,7 +297,7 @@ export default function LecturePage() {
         </nav>
       </div>
 
-      {/* Right Sticky Rail: Slide Decks Picker + Pinned Appendix Button Underneath */}
+      {/* Right Sticky Rail: Lecture Picker + Pinned Appendix Button Underneath */}
       <div className="lecture-right-rail">
         <aside className="lecture-sidebar" aria-label="Module lectures list">
           <strong
@@ -308,7 +308,7 @@ export default function LecturePage() {
               letterSpacing: '0.04em',
             }}
           >
-            {moduleData.shortLabel.toUpperCase()} SLIDE DECKS
+            {moduleData.shortLabel.toUpperCase()} LECTURES
           </strong>
           {moduleData.lectures.map((lec) => {
             const active = lec.id === lecture.id;

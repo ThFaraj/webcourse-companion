@@ -1,4 +1,4 @@
-// src/pages/RevisionExamsPage.jsx — "Revision & Exams" Module Hub: Revision Exam (80) + Final Exam (80)
+// src/pages/RevisionExamsPage.jsx — "Exams" Module Hub: Revision Exam (80) + Final Exam (80)
 // + past exam papers, shown in gold cards with a gold patch naming the term
 
 import { useState } from 'react';
@@ -46,7 +46,7 @@ const PAST_EXAMS = [
 const readPastBest = getPastExamBest;
 
 export default function RevisionExamsPage() {
-  usePageTitle('Revision & Exams');
+  usePageTitle('Exams');
   const [vaultOpen, setVaultOpen] = useState(isVaultOpen);
   return (
     <div className="section-stack">
@@ -57,7 +57,7 @@ export default function RevisionExamsPage() {
       </div>
 
       <section className="hero hero-revision">
-        <h1>Revision &amp; Exams</h1>
+        <h1>Exams</h1>
         <p>
           Test yourself under exam conditions. Every question is graded with an explanation, and
           your best score is saved. Log in to keep a full attempt history in My Progress.

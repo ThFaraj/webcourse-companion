@@ -27,11 +27,11 @@ progress, lab work and admin question edits. There is no server to keep running.
 ### Course content
 | Module | Lectures | Slides | Labs |
 |---|---|---|---|
-| HTML5 Foundations, Media & Forms | 1–3 | 95 | 3 |
-| CSS3 Selectors, Cascade, Box Model & Modern Layouts | 4–7 | 134 | 4 |
-| JavaScript Language, Data Structures, DOM & Events | 8–13 | 197 | 6 |
-| React Single Page Applications (v19 & Router v6) | 14–22 | 338 | 9 |
-| Node.js, Express, JWT & Mongoose | 23–28 | 197 | 6 |
+| HTML5 | 1–3 | 95 | 3 |
+| CSS3 | 4–7 | 134 | 4 |
+| JavaScript | 8–13 | 197 | 6 |
+| React | 14–22 | 338 | 9 |
+| Node.js | 23–28 | 197 | 6 |
 
 - **Lectures** cover every content slide, with slide references, code blocks, comparison tables and callouts.
 - **Page Appendix** in every lecture: key takeaways, a one-line summary of each section (with its slide numbers),
@@ -53,7 +53,7 @@ progress, lab work and admin question edits. There is no server to keep running.
   with **Load solution into the editor** and **Bring back my code**.
 
 ### Questions & exams (400 questions, no duplicates)
-Every question was checked against the 28 slide decks and only tests what the slides teach.
+Every question was checked against the slides of all 28 lectures and only tests what the slides teach.
 
 | Where | Questions |
 |---|---|
@@ -68,7 +68,7 @@ Every question was checked against the 28 slide decks and only tests what the sl
 - Options are served in a **balanced, fixed order** (shuffled with a seed taken from each question's id), so the
   correct answers are spread evenly over A–D and stay in the same place on every visit. Wrong options are written
   to be as detailed as the right one, so answer length gives nothing away.
-- **A hidden past exam paper:** the Revision & Exams page keeps one more exam locked away behind a small
+- **A hidden past exam paper:** the Exams page keeps one more exam locked away behind a small
   pixel-art riddle game. The paper is encrypted when the site is built and only opens for whoever solves the riddle.
   The papers themselves are private and not part of this repository.
 

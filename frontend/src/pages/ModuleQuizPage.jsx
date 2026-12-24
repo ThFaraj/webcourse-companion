@@ -58,7 +58,7 @@ export default function ModuleQuizPage() {
           ← Review Help Sheet
         </Link>
         <Link to="/revision" className="btn btn-primary btn-sm">
-          Ready for Revision &amp; Exams →
+          Ready for Exams →
         </Link>
       </div>
 

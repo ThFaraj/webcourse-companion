@@ -4,9 +4,9 @@
 // Each entry:
 //   syntax — the code signature shown in the colourful CodeBlock
 //   desc   — plain-language explanation (`backticks` render as code pills)
-//   slide  — where it is taught in that lecture's slide deck (e.g. '10–11')
+//   slide  — where it is taught in that lecture's slides (e.g. '10–11')
 //   ref    — official documentation link (MDN, react.dev, React Router v6, Express 4.x, Mongoose, Node.js, npm…)
-// Cross-checked against the slide decks (Node.js Lecture 15's slide numbers follow the site's lecture sections).
+// Cross-checked against the lecture slides (Node.js Lecture 15's slide numbers follow the site's lecture sections).
 
 module.exports = {
   // --- HTML5 (Lectures 1–3) ---

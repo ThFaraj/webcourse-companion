@@ -220,7 +220,7 @@ export default function AdminPage() {
               <select id="q-type" value={form.type} onChange={(e) => updateForm({ type: e.target.value })}>
                 <option value="lecture">End-of-lecture quiz</option>
                 <option value="module">Module questions</option>
-                <option value="exam">Revision &amp; Exams</option>
+                <option value="exam">Exams</option>
               </select>
             </div>
 

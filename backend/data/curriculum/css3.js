@@ -2,10 +2,10 @@
 
 module.exports = {
   slug: 'css3',
-  title: 'CSS3 Selectors, Cascade, Box Model & Modern Layouts',
+  title: 'CSS3',
   shortLabel: 'CSS3',
   accent: '#005a32',
-  lecturesLabel: 'Lectures 4–7 (All 4 Decks · 134 Slides)',
+  lecturesLabel: 'Lectures 4–7 · 134 Slides',
   summary:
     'Master CSS3 syntax, evolution from CSS1 to modular CSS3, selector combinators, cascade precedence, specificity calculations, relative & viewport units, pseudo-classes & pseudo-elements, attribute selectors, CSS variables, media queries, the box model, backgrounds & gradients, modern positioning, Flexbox, and CSS Grid.',
 

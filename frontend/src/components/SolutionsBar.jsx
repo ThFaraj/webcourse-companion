@@ -1,4 +1,4 @@
-// src/components/SolutionsBar.jsx — The "Show all solutions" bar used on every Revision & Exams page.
+// src/components/SolutionsBar.jsx — The "Show all solutions" bar used on every Exams page.
 // While solutions are showing, the answers are locked; "Hide solutions & start over" clears them,
 // so a score is only ever saved from an attempt made without looking at the answers.
 

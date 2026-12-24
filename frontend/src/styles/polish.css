@@ -76,7 +76,9 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
 .module-card.module-card>:is(h2,h3){order:-1;display:flex;align-items:center;margin:0 -1.25rem;padding:.72rem 1.25rem;
   background:var(--band);border-bottom:1.5px solid var(--gold);border-radius:13px 13px 0 0;
   color:#fff;font-size:1.12rem!important;font-weight:750;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.home-card-grid .module-card.module-card>h3{min-height:calc(2.5em + 1.44rem)}
+.home-card-grid .module-card.module-card>h3{min-height:calc(2.8rem + 1.44rem)}
+/* Home titles lean with the band's stripes: a 105deg gradient draws its edges 15deg off vertical */
+.band-title{font-family:'Chakra Petch',system-ui,sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:.01em;line-height:1.1;transform:skewX(-15deg);transform-origin:left center}
 .module-card>.card-top .badge:not(.badge-success,.badge-warning){background:color-mix(in srgb,var(--mod-accent) 13%,transparent);color:var(--mod-accent);font-weight:600}
 .card-highlights{gap:.45rem}
 .card-highlights li::marker{color:var(--mod-accent)}
@@ -212,7 +214,7 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
   border-bottom:1.5px solid var(--gold);border-radius:12px 12px 0 0;color:#e0bd4f;font-size:1.12rem!important;font-weight:750;line-height:1.25}
 .past-exam-card>.gold-patch{z-index:1}
 
-/* Lecture list beside a deck */
+/* Lecture list beside a lecture */
 .lecture-sidebar>strong{margin:-1rem -1rem .4rem;padding:.7rem 1rem!important;background:var(--band);color:#fff!important;
   border-bottom:1.5px solid var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.45)}
 

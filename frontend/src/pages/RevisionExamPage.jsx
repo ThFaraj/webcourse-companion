@@ -134,7 +134,7 @@ export default function RevisionExamPage() {
     <div className="section-stack">
       <div className="toolbar">
         <Link to="/revision" className="btn btn-outline btn-sm">
-          ← Revision &amp; Exams
+          ← Exams
         </Link>
       </div>
 

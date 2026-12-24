@@ -138,7 +138,7 @@ export default function ProgressPage() {
             <div className="card-top">
               <h2 id="exam-history-heading">Saved Exam Attempts</h2>
               <Link to="/revision" className="btn btn-primary btn-sm">
-                Revision &amp; Exams →
+                Exams →
               </Link>
             </div>
 

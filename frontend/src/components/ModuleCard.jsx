@@ -28,7 +28,7 @@ export default function ModuleCard({
         {moduleQuizPassed && <span className="badge badge-success">Module Questions Passed</span>}
       </div>
 
-      <h3 style={{ fontSize: '1.18rem' }}>{module.title}</h3>
+      <h3 style={{ fontSize: '1.18rem' }}><span className="band-title">{module.title}</span></h3>
       {module.highlights?.length > 0 ? (
         <ul className="card-highlights">
           {module.highlights.map((point) => (

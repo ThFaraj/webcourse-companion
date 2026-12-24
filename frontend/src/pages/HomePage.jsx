@@ -1,4 +1,4 @@
-// src/pages/HomePage.jsx — Course Dashboard: 5 Modules + Revision & Exams, 28 Lectures, 28 Labs & Live Search (React L2, L4, L7)
+// src/pages/HomePage.jsx — Course Dashboard: 5 Modules + Exams, 28 Lectures, 28 Labs & Live Search (React L2, L4, L7)
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -104,7 +104,7 @@ export default function HomePage() {
         ])
     : [];
 
-  // The "Revision & Exams" card stays last so it sits at the bottom-right of the grid
+  // The "Exams" card stays last so it sits at the bottom-right of the grid
   const showRevisionCard =
     moduleFilter === 'all' &&
     (!query || ['revision', 'exam', 'final'].some((word) => word.startsWith(query) || query.includes(word)));
@@ -118,7 +118,7 @@ export default function HomePage() {
           <p>
             Master every single slide across all 28 lectures, practice in 28 dedicated
             hands-on Labs, review with the sticky Syntax Appendix, and test yourself with
-            end-of-lecture quizzes, module questions, and the Revision &amp; Exams module.
+            end-of-lecture quizzes, module questions, and the Exams module.
           </p>
           <div className="hero-stats">
             <span className="stat-pill">
@@ -279,7 +279,7 @@ export default function HomePage() {
                   <span className="badge">Revision (80) · Final (80)</span>
                 </div>
 
-                <h3 style={{ fontSize: '1.18rem' }}>Revision &amp; Exams</h3>
+                <h3 style={{ fontSize: '1.18rem' }}><span className="band-title">Exams</span></h3>
                 <ul className="card-highlights">
                   <li>Module-by-module Revision Exam with key-point recaps — 16 questions per module (80)</li>
                   <li>Final Exam focused on JavaScript, React &amp; Node.js (80)</li>
@@ -293,7 +293,7 @@ export default function HomePage() {
                 <div className="card-footer">
                   <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Link to="/revision" className="btn btn-revision btn-sm">
-                      Open Revision &amp; Exams →
+                      Open Exams →
                     </Link>
                     <Link to="/revision/exam" className="btn btn-outline btn-sm">
                       Start Revision

@@ -2,11 +2,11 @@
 
 module.exports = {
   "slug": "react",
-  "title": "React Single Page Applications (v19 & Router v6)",
+  "title": "React",
   "shortLabel": "React",
   "accent": "#0891b2",
-  "lecturesLabel": "Lectures 14–22 (All 9 Decks · 338 Slides)",
-  "summary": "Master all 9 React decks slide-by-slide: declarative UIs, Virtual DOM reconciliation, ES6 modules, Vite, JSX rules, conditional rendering, lists & stable keys, props & children, callback props, useState & functional updaters, lifting state & immutable arrays, controlled forms & validation, useEffect + async fetch + cleanup, Context API, and React Router v6.",
+  "lecturesLabel": "Lectures 14–22 · 338 Slides",
+  "summary": "Master all 9 React lectures slide-by-slide: declarative UIs, Virtual DOM reconciliation, ES6 modules, Vite, JSX rules, conditional rendering, lists & stable keys, props & children, callback props, useState & functional updaters, lifting state & immutable arrays, controlled forms & validation, useEffect + async fetch + cleanup, Context API, and React Router v6.",
   "highlights": [
     "Virtual DOM, Vite, JSX & components with props",
     "useState, lifting state up & immutable updates",
@@ -2887,7 +2887,7 @@ module.exports = {
     "title": "Complete React Reference Matrix (Lectures 1–9)",
     "columns": [
       "Concept / Hook / API",
-      "Deck",
+      "Lecture",
       "Core Syntax, Rule & Behaviour"
     ],
     "rows": [

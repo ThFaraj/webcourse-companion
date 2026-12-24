@@ -2,10 +2,10 @@
 
 module.exports = {
   slug: 'javascript',
-  title: 'JavaScript Language, Data Structures, DOM & Events',
+  title: 'JavaScript',
   shortLabel: 'JavaScript',
   accent: '#2b2eb3',
-  lecturesLabel: 'Lectures 8–13 (All 6 Decks · 197 Slides)',
+  lecturesLabel: 'Lectures 8–13 · 197 Slides',
   summary:
     'Master modern JavaScript from core syntax, dynamic types, coercion rules, control flow, closures, and ES6 arrow functions through declarative array pipelines, objects, Maps, JSON, live DOM manipulation, and delegated event architectures.',
   // Short bullet points shown on the home-page module card
@@ -2457,7 +2457,7 @@ palette.addEventListener("click", (e) => {
   // ===========================================================================
   quickTable: {
     title: 'Complete JavaScript Reference Matrix (Lectures 1–6)',
-    columns: ['Topic / API', 'Deck', 'Core Syntax & Behavior'],
+    columns: ['Topic / API', 'Lecture', 'Core Syntax & Behavior'],
     rows: [
       ['const / let vs. var', 'L1', 'Block-scoped modern bindings (`{ }`) vs. legacy function-scoped `var`'],
       ['typeof & Strict ===', 'L1', '7 primitives + `object`; `typeof null === "object"`; always prefer `===` over `==`'],

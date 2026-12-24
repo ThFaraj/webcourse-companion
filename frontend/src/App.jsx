@@ -94,7 +94,7 @@ export default function App() {
                   <Route path="quiz" element={<ModuleQuizPage />} />
                 </Route>
 
-                {/* Revision & Exams Module: Module-by-Module Revision Exam (80) + Final Exam (80) */}
+                {/* Exams Module: Module-by-Module Revision Exam (80) + Final Exam (80) */}
                 <Route path="/revision" element={<RevisionExamsPage />} />
                 <Route path="/revision/exam" element={<RevisionExamPage />} />
                 {/* The Midterm was merged into the Revision Exam; old links land there */}

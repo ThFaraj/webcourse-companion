@@ -1,7 +1,7 @@
 // src/utils/moduleLabels.js — Consistent module labels on every card and banner
 // - Lecture ranges run continuously across the course: HTML5 1–3, CSS3 4–7, JavaScript 8–13,
 //   React 14–22, Node.js 23–28 (28 lectures in total).
-// - Every label shows its total slide count, e.g. "Lectures 4–7 (All 4 Decks · 134 Slides)",
+// - Every label shows its total slide count, e.g. "Lectures 4–7 · 134 Slides",
 //   even if the API sends an older label without it.
 
 const MODULE_INFO = {
@@ -21,9 +21,9 @@ export function lecturesLabelWithSlides(mod) {
   label = label.replace(/^Lectures\s+\d+\s*[–-]\s*\d+/, `Lectures ${info.range}`);
 
   // Total slide count
-  if (!/Slides\)/.test(label)) {
+  if (!/\d+ Slides/.test(label)) {
     const total = mod.slideCount || info.slides;
-    label = label.replace(/\)\s*$/, ` · ${total} Slides)`);
+    label = `${label} · ${total} Slides`;
   }
   return label;
 }

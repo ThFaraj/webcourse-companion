@@ -534,7 +534,7 @@ textarea:focus-visible {
   flex-wrap: wrap;
 }
 
-/* 8. Multi-Page Study Content (Left) + Sticky Slide Decks & Appendix Rail (Right) */
+/* 8. Multi-Page Study Content (Left) + Sticky Lecture List & Appendix Rail (Right) */
 .lecture-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 285px;
@@ -892,7 +892,7 @@ textarea:focus-visible {
   --mod-insight-bg: #00127a;
 }
 
-/* HTML5 Slide Deck Palette: Deep Prussian Navy (#004475) + Teal Strings (#008080) */
+/* HTML5 Slide Palette: Deep Prussian Navy (#004475) + Teal Strings (#008080) */
 .module-theme[data-module='html5'] {
   --mod-banner: #004475;
   --mod-banner-dark: #1e2a38;
@@ -903,7 +903,7 @@ textarea:focus-visible {
   --mod-insight-bg: #004475;
 }
 
-/* CSS3 Slide Deck Palette: Deep Forest Emerald (#005a32) + Plum/Navy Code Accents */
+/* CSS3 Slide Palette: Deep Forest Emerald (#005a32) + Plum/Navy Code Accents */
 .module-theme[data-module='css3'] {
   --mod-banner: #005a32;
   --mod-banner-dark: #00381f;
@@ -914,7 +914,7 @@ textarea:focus-visible {
   --mod-insight-bg: #005a32;
 }
 
-/* JavaScript Slide Deck Palette: Royal Beamer Indigo (#2b2eb3) + 3-tone footer */
+/* JavaScript Slide Palette: Royal Beamer Indigo (#2b2eb3) + 3-tone footer */
 .module-theme[data-module='javascript'] {
   --mod-banner: #2b2eb3;
   --mod-banner-dark: #141659;
@@ -925,7 +925,7 @@ textarea:focus-visible {
   --mod-insight-bg: #1e228a;
 }
 
-/* React Slide Deck Palette: Beamer Indigo (#2b2eb3) + Bright Cyan Code Border (#38bdf8) */
+/* React Slide Palette: Beamer Indigo (#2b2eb3) + Bright Cyan Code Border (#38bdf8) */
 .module-theme[data-module='react'] {
   --mod-banner: #2b2eb3;
   --mod-banner-dark: #141659;
@@ -936,7 +936,7 @@ textarea:focus-visible {
   --mod-insight-bg: #000f75;
 }
 
-/* Node.js Slide Deck Palette: Beamer Indigo + Express API Steel-Blue & Response Emerald */
+/* Node.js Slide Palette: Beamer Indigo + Express API Steel-Blue & Response Emerald */
 .module-theme[data-module='nodejs'] {
   --mod-banner: #2b2eb3;
   --mod-banner-dark: #141659;
@@ -947,7 +947,7 @@ textarea:focus-visible {
   --mod-insight-bg: #006b3c;
 }
 
-/* Rounded Beamer Cover Title Box (Matches Slide 1 of All 5 Lecture Decks!) */
+/* Rounded Beamer Cover Title Box (Matches Slide 1 of All 5 Modules!) */
 .beamer-cover {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1300,7 +1300,7 @@ textarea:focus-visible {
   background: var(--card-step-3);
 }
 
-/* Revision & Exams cards: dark-red border + dark-red stepped strip (border comes from .module-card) */
+/* Exams cards: dark-red border + dark-red stepped strip (border comes from .module-card) */
 .revision-card {
   --mod-banner: #8b0000;
   --card-step-1: #3d0303;
@@ -2775,7 +2775,7 @@ textarea:focus-visible {
   transform: rotate(180deg);
 }
 
-/* ===== Past exam papers (Revision & Exams) — gold card + gold patch ===== */
+/* ===== Past exam papers (Exams) — gold card + gold patch ===== */
 .past-exams-heading {
   margin: 0.6rem 0 0;
   font-size: 1.2rem;
@@ -2952,7 +2952,7 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
-/* ===== "Show all solutions" bar (every Revision & Exams page) ===== */
+/* ===== "Show all solutions" bar (every Exams page) ===== */
 .solutions-bar {
   display: flex;
   flex-wrap: wrap;
@@ -3006,7 +3006,7 @@ textarea:focus-visible {
   line-height: 1;
 }
 
-/* Revision & Exams hero — light AND dark mode: dark-red banner in the module's own colour (#8b0000),
+/* Exams hero — light AND dark mode: dark-red banner in the module's own colour (#8b0000),
    same stepped shades as the revision cards' top strip, keeping the thin gold ring.
    ".hero.hero-revision" (two classes) so it always beats the shared graphite ".hero" background. */
 .hero.hero-revision {
@@ -3072,7 +3072,7 @@ textarea:focus-visible {
   color: #e2e8f0;
 }
 
-/* Revision & Exams hub: the two red cards wear a red "Simulated Tests" patch on their top edge,
+/* Exams hub: the two red cards wear a red "Simulated Tests" patch on their top edge,
    matching the gold patch of the past-paper card next to them.
    overflow is opened so the patch can sit across the border; the striped top bar gets its own
    rounded corners (and clips its three stripes) so it still follows the card's corners. */
@@ -3111,7 +3111,7 @@ textarea:focus-visible {
 }
 
 /* Dark mode: the module red (#8b0000) is too dark to read on the near-black cards,
-   so Revision & Exams card titles use a brighter red there (light mode keeps #8b0000). */
+   so Exams card titles use a brighter red there (light mode keeps #8b0000). */
 [data-theme='dark'] .revision-card h2,
 [data-theme='dark'] .revision-card h3 {
   color: #f87171;
@@ -3355,7 +3355,7 @@ textarea:focus-visible {
   border-color: var(--danger);
 }
 
-/* ===== Easter egg: the exam vault on the Revision & Exams page ===== */
+/* ===== Easter egg: the exam vault on the Exams page ===== */
 .vault-trigger {
   position: fixed;
   left: 14px;

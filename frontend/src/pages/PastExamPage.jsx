@@ -59,7 +59,7 @@ export default function PastExamPage() {
     return (
       <section className="card" style={{ textAlign: 'center', padding: '2.5rem' }}>
         <h1>🔒 Locked</h1>
-        <p className="muted">This exam paper is sealed in a vault. Somewhere on the Revision &amp; Exams page is a way in.</p>
+        <p className="muted">This exam paper is sealed in a vault. Somewhere on the Exams page is a way in.</p>
         <div>
           <Link to="/revision" className="btn btn-gold">
             Go look for it →
@@ -136,7 +136,7 @@ export default function PastExamPage() {
     <div className="section-stack">
       <div className="toolbar">
         <Link to="/revision" className="btn btn-outline btn-sm">
-          ← Revision &amp; Exams
+          ← Exams
         </Link>
       </div>
 

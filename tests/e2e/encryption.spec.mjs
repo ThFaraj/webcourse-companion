@@ -299,7 +299,7 @@ test('every page has its own title', async ({ page }) => {
   await expect(page).toHaveTitle('Page not found · WebCourse Companion');
   await expect(page.getByRole('link', { name: 'Privacy Policy' })).toHaveCount(0);
   await page.goto('/revision');
-  await expect(page).toHaveTitle('Revision & Exams · WebCourse Companion');
+  await expect(page).toHaveTitle('Exams · WebCourse Companion');
   await page.goto('/modules/react/labs');
   await expect(page).toHaveTitle(/Lab .* · WebCourse Companion|Labs · .* · WebCourse Companion/);
   await page.goto('/no-such-page');

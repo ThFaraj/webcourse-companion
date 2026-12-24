@@ -1,4 +1,4 @@
-// routes/examRoutes.js — Revision & Exams API: Revision Exam, Final Exam & Score History (Lectures 11, 13 & 14)
+// routes/examRoutes.js — Exams API: Revision Exam, Final Exam & Score History (Lectures 11, 13 & 14)
 
 const express = require('express');
 const modulesData = require('../data/modulesData');

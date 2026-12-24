@@ -100,7 +100,7 @@ export default function ModuleLayout() {
             className="btn btn-sm"
             style={{ background: 'var(--mod-banner)', color: '#ffffff' }}
           >
-            Revision &amp; Exams →
+            Exams →
           </Link>
         </div>
       </div>

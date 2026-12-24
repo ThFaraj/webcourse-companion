@@ -1,11 +1,11 @@
-// backend/data/curriculum/nodejs.js — Complete Full-Slide Node.js, Express, JWT & Mongoose Module (All 5 Decks / 166 Slides + 5 Dedicated Labs)
+// backend/data/curriculum/nodejs.js — Complete Full-Slide Node.js, Express, JWT & Mongoose Module (All 6 Lectures / 197 Slides + 6 Dedicated Labs)
 
 module.exports = {
   slug: 'nodejs',
-  title: 'Node.js, Express, JWT & Mongoose',
+  title: 'Node.js',
   shortLabel: 'Node.js',
   accent: '#0c6b37',
-  lecturesLabel: 'Lectures 23–28 (All 6 Decks · 197 Slides)',
+  lecturesLabel: 'Lectures 23–28 · 197 Slides',
   summary:
     'Master every slide of the backend stack: Node.js V8 runtime, non-blocking Event Loop, CommonJS modules, npm & dotenv, Express REST CRUD & Router, the 6-step middleware/CORS/error pipeline, stateless bcrypt + JWT authentication, persistent MongoDB Atlas + Mongoose schemas, hooks, and ownership checks, and full-stack integration (authFetch, Vite env variables, Chart.js) with deployment to Render & Vercel.',
   // Short bullet points shown on the home-page module card
@@ -2590,8 +2590,8 @@ if (course.user.toString() !== req.user.id) {
   // CHEAT SHEET, EXAM TRAPS & MODULE QUIZ
   // ===========================================================================
   quickTable: {
-    title: 'Complete Node.js, Express, JWT & Mongoose Reference Matrix (All 5 Decks · 166 Slides)',
-    columns: ['API / Pattern', 'Deck & Slide', 'Engineering Purpose & Exam Rule'],
+    title: 'Complete Node.js, Express, JWT & Mongoose Reference Matrix (Lectures 10–14 · 166 Slides)',
+    columns: ['API / Pattern', 'Lecture & Slide', 'Engineering Purpose & Exam Rule'],
     rows: [
       ['`fs.readFile()` vs `fs.readFileSync()`', 'L10 · Slides 10–11', 'Non-blocking Event Loop callback vs thread-blocking sync I/O *(never block inside routes!)*'],
       ['`module.exports` / `require()`', 'L10 · Slides 13–16', 'CommonJS module system (`./` required for local files; cached as singleton on first load)'],
