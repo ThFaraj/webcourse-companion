@@ -26,7 +26,7 @@ import AuthPage from './pages/AuthPage';
 import AdminPage from './pages/AdminPage';
 import PrivacyPage from './pages/PrivacyPage';
 import AccountPage from './pages/AccountPage';
-import { SHOW_PRIVACY_PAGE } from './config';
+import { CONTACT_EMAIL, SHOW_PRIVACY_PAGE } from './config';
 
 // The lab workspace (code editor + runtimes) is big, so it loads only when a lab is opened
 const LabsPage = lazy(() => import('./pages/LabsPage'));
@@ -154,7 +154,7 @@ export default function App() {
         <div className="container">
           WebCourse Companion · Web Applications Development
           <div className="footer-contact">
-            Questions or feedback? <a href="mailto:thfaraj@outlook.com" title="Opens your email app">Contact me</a>
+            Questions or feedback? <a href={`mailto:${CONTACT_EMAIL}`} title="Opens your email app">Contact me</a>
             {SHOW_PRIVACY_PAGE && (
               <>
                 {' · '}

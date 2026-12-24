@@ -124,7 +124,7 @@ export default function LecturePage() {
 
         {/* Complete Slide-by-Slide Sections */}
         {lecture.sections.map((sec, idx) => (
-          <article key={`${lecture.id}-sec-${idx}`} id={`sec-${idx}`} className="slide-card">
+          <article key={`${lecture.id}-sec-${idx}`} id={`sec-${idx}`} className="slide-card has-note-hang">
             <div className="slide-card-bar">
               <h3><InlineCode text={sec.heading} /></h3>
               <span style={{ fontSize: '0.78rem', opacity: 0.9, whiteSpace: 'nowrap' }}>
@@ -133,6 +133,16 @@ export default function LecturePage() {
             </div>
 
             <div className="slide-card-body">
+              <AddNote
+                key={`${lecture.id}-${idx}`}
+                path={lecturePath}
+                anchor={`sec-${idx}`}
+                kind="slide"
+                title={sec.heading}
+                label={`${lecture.number}: ${lecture.title}${sec.slideRef ? ` · ${sec.slideRef}` : ''}`}
+                hanging
+              />
+
               {sec.body && (
                 <p style={{ margin: 0 }}>
                   <RichSlideText text={sec.body} />
@@ -207,21 +217,12 @@ export default function LecturePage() {
                   )}
                 </div>
               )}
-
-              <AddNote
-                key={`${lecture.id}-${idx}`}
-                path={lecturePath}
-                anchor={`sec-${idx}`}
-                kind="slide"
-                title={sec.heading}
-                label={`${lecture.number}: ${lecture.title}${sec.slideRef ? ` · ${sec.slideRef}` : ''}`}
-              />
             </div>
           </article>
         ))}
 
         {/* Authentic Slide "Key Takeaways / Summary" Callout Box */}
-        <section id="lecture-summary" className="slide-insight" aria-labelledby="summary-title">
+        <section id="lecture-summary" className="slide-insight has-note-hang" aria-labelledby="summary-title">
           <div className="slide-insight-head">
             <span id="summary-title">💡 {lecture.number} — Complete Lecture Summary</span>
             {matchingLab && (
@@ -240,13 +241,6 @@ export default function LecturePage() {
             )}
           </div>
           <div className="slide-insight-body">
-            <ul className="slide-bullets">
-              {lecture.summary.map((point, idx) => (
-                <li key={idx}>
-                  <RichSlideText text={point} isBullet />
-                </li>
-              ))}
-            </ul>
             <AddNote
               key={`${lecture.id}-summary`}
               path={lecturePath}
@@ -254,7 +248,15 @@ export default function LecturePage() {
               kind="slide"
               title={`${lecture.number} summary`}
               label={`${lecture.number}: ${lecture.title} · Summary`}
+              hanging
             />
+            <ul className="slide-bullets">
+              {lecture.summary.map((point, idx) => (
+                <li key={idx}>
+                  <RichSlideText text={point} isBullet />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

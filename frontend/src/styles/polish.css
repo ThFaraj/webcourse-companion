@@ -267,3 +267,32 @@ h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
   .notes-print p{margin:2pt 0;color:#000}
   .notes-print .notes-print-source{color:#555;font-size:9.5pt}
 }
+
+/* The notepad that hangs beside every slide section. It follows the reader down long sections. */
+.has-note-hang{position:relative;overflow:visible}
+.has-note-hang>.slide-card-bar{border-radius:13px 13px 0 0}
+.add-note-hanging{margin:0}
+.add-note-hanging:not(:has(>:nth-child(2))){display:contents}
+.slide-insight .add-note-hanging{margin-bottom:.7rem}
+.note-hang{position:absolute;top:0;bottom:0;right:calc(100% - 3px);width:54px;padding:3.6rem 0 .6rem;pointer-events:none}
+.note-hang-tools{position:sticky;top:6rem;display:grid;justify-items:center;gap:.1rem}
+.note-hang-btn{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;
+  transform:rotate(-5deg);transform-origin:95% 8%;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.note-hang-btn .notepad-icon{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.note-hang-btn:is(:hover,:focus-visible){transform:rotate(3deg) scale(1.08)}
+.note-hang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.notepad-pencil{transition:translate .3s}
+.note-hang-btn:is(:hover,:focus-visible) .notepad-pencil{translate:-3px 2px}
+.note-hang-count{position:absolute;left:-2px;top:8px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#d4af37;color:#1b1503;font-size:.72rem;font-weight:800;line-height:19px;text-align:center}
+.add-note-panel{scroll-margin-top:9rem}
+.add-note-panel textarea{scroll-margin-top:11rem}
+.add-note-btn{display:inline-flex;align-items:center;gap:.4rem}
+.add-note-btn .notepad-icon{width:17px;height:20px}
+/* Below this width the page has no empty margin, so leave a slim one for the notepads */
+@media(max-width:1290px){.lecture-shell>.section-stack{padding-left:2.4rem}}
+@media(max-width:700px){.lecture-shell>.section-stack{padding-left:1.35rem}.note-hang{width:40px;padding-top:4.2rem}.note-hang-tools{top:10rem}}
+.note-hang-report{display:block;width:100%;padding:.45rem 19% .6rem;pointer-events:auto;transition:transform .25s}
+.note-hang-report svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.note-hang-report:is(:hover,:focus-visible){transform:translateY(-2px) scale(1.12)}
+.note-hang-report:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.note-hang-btn:is(:hover,:focus-visible){transform:rotate(-5deg)}.note-hang-report:is(:hover,:focus-visible){transform:none}}

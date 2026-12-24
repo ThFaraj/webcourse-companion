@@ -1,15 +1,19 @@
 // src/components/AddNote.jsx — "Add note" button and text field for one part of a page: a slide
 // section, a quiz question or a lab. Notes already written there are listed right under it, and
 // every note also appears in My Notes with a link back to this spot.
+// `hanging` (slide sections) shows the button as a notepad hung on the left edge of the card,
+// with a "Report an issue" email button under it.
 // (It is a <div>, not a <form>, because it also sits inside quiz forms and forms can't be nested.)
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNotes } from '../context/NotesContext';
+import NotepadIcon from './NotepadIcon';
+import ReportIssueLink from './ReportIssueLink';
 
 const plain = (text) => String(text).replace(/[`*]/g, '').trim();
 
-export default function AddNote({ path, anchor, kind, title, label }) {
+export default function AddNote({ path, anchor, kind, title, label, hanging = false }) {
   const store = useNotes();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -63,7 +67,29 @@ export default function AddNote({ path, anchor, kind, title, label }) {
   }
 
   return (
-    <div className="add-note">
+    <div className={`add-note${hanging ? ' add-note-hanging' : ''}`}>
+      {hanging && (
+        <div className="note-hang">
+          <div className="note-hang-tools">
+            <button
+              type="button"
+              className="note-hang-btn"
+              aria-label={`Add note: ${plain(title)}`}
+              title="Add a note"
+              onClick={() => (open ? document.getElementById(fieldId)?.focus() : setOpen(true))}
+            >
+              <NotepadIcon cord />
+              {here.length > 0 && (
+                <span className="note-hang-count" aria-hidden="true">
+                  {here.length}
+                </span>
+              )}
+            </button>
+            <ReportIssueLink path={path} anchor={anchor} title={plain(title)} label={plain(label)} />
+          </div>
+        </div>
+      )}
+
       {here.length > 0 && (
         <ul className="add-note-list" aria-label="Your notes here">
           {here
@@ -101,9 +127,9 @@ export default function AddNote({ path, anchor, kind, title, label }) {
         </ul>
       )}
 
-      {!open && (
+      {!open && !hanging && (
         <button type="button" className="add-note-btn" aria-label={`Add note: ${plain(title)}`} onClick={() => setOpen(true)}>
-          ✎ Add note
+          <NotepadIcon /> Add note
         </button>
       )}
 

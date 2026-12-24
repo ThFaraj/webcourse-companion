@@ -296,9 +296,14 @@ test('a question can be reported without an account', async ({ page }) => {
 test('notes can be written beside slides, questions and labs', async ({ page, request }) => {
   const address = `lina.${Date.now()}@example.com`;
 
-  // A guest is asked to log in, and comes back to the same place
+  // Beside each section: the notepad, and an email to the site owner that says where the issue is
   await page.goto('/modules/css3/lectures/css-l1');
   const guestSection = page.locator('#sec-0');
+  const mail = new URL(await guestSection.getByRole('link', { name: /^Report an issue/ }).getAttribute('href'));
+  expect(mail.protocol).toBe('mailto:');
+  expect(mail.searchParams.get('body')).toContain('/modules/css3/lectures/css-l1#sec-0');
+
+  // A guest who adds a note is asked to log in
   await guestSection.getByRole('button', { name: /^Add note/ }).click();
   await expect(guestSection.getByRole('link', { name: 'Log in' })).toBeVisible();
 
@@ -324,6 +329,7 @@ test('notes can be written beside slides, questions and labs', async ({ page, re
   await write(page.locator('#sec-2'), 'Slide note 11a');
   await write(page.locator('.quiz-question').first(), 'Quiz note 22b');
   await page.locator('#sec-2').getByRole('button', { name: /Review before exam/ }).click();
+  await expect(page.locator('#sec-2').getByRole('button', { name: '★ Review before exam' })).toBeVisible(); // saved
   await page.goto('/modules/css3/quiz');
   await write(page.locator('.quiz-question').first(), 'Module question note 33c');
   await page.goto('/modules/javascript/labs/lab-js-l5');
