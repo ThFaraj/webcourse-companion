@@ -206,4 +206,14 @@ Firebase Hosting serves the built site (frontend/dist) worldwide over HTTPS.
 
 ---
 
+## License
+
+- **Code:** [GNU General Public License, version 3](LICENSE).
+- **Course material** (`backend/data/curriculum/`): not covered by that license; rights stay with their respective owners.
+- **Bundled libraries** (`frontend/public/lab-vendor/`): their own MIT licenses.
+
+Details are in [`NOTICE.md`](NOTICE.md).
+
+---
+
 Questions or feedback: [thfaraj@outlook.com](mailto:thfaraj@outlook.com)
